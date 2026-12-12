@@ -1,0 +1,28 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+~$*.docx
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Go / Backend
+backend/bin/
+backend/tmp/
+backend/storage/
+*.exe
+*.out
+*.test
+coverage.out
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+npm-debug.log*
