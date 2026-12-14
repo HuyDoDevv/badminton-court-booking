@@ -1,29 +1,31 @@
 # PROGRESS.md — Bộ nhớ triển khai giữa các phiên
 
-> **Quy tắc bắt buộc:** Sau mỗi lần hoàn thành và verify 1 task (`INFRA-xx` / `BE-xx` / `FE-xx`), Coding Agent phải cập nhật file này để các phiên làm việc sau giữ đúng context.
+> **Quy tắc bắt buộc:** Sau mỗi lần hoàn thành và verify 1 task (`INFRA-xx` / `BE-xx` / `FE-xx` / `REL-xx`), Coding Agent phải cập nhật file này để các phiên làm việc sau giữ đúng context.
 
 ---
 
 ## 1. Trạng thái hiện tại
-* **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Xác thực`
-* **Tiến độ tổng thể:** `0 / 31` task đã hoàn thành (sẵn sàng bắt đầu từ `INFRA-01`)
-* **Giai đoạn đồ án:** Đã chốt xong Bước 1 → Bước 9; đang ở đầu **Bước 10 (Lập trình)**
+* **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Auth lõi (MVP)`
+* **Nhánh mặc định:** `develop` | **Nhánh release cuối:** `main`
+* **Tiến độ Pha 1 (MVP):** `0 / 23` task (`INFRA`: 0/3, `BE`: 0/11, `FE`: 0/9)
+* **Tiến độ Pha 2 (Mở rộng & Bước 12):** `0 / 15` task (`BE`: 0/7, `FE`: 0/5, `REL`: 0/3)
+* **Giai đoạn đồ án:** Đã chốt Bước 1 → Bước 9 & khung Spec-Kit; sẵn sàng bắt đầu `INFRA-01`
 
 ## 2. Tài sản nền tảng đã sẵn sàng trong Repo
 * `backend/migrations/000001_init.up.sql` & `000001_init.down.sql` — Schema PostgreSQL 17 hoàn chỉnh (22 bảng, 40 FK, Partial Unique Index, Composite FK, 20 index).
 * `docs/diagrams/ERD_dat_san_cau_long_v1.6_clean.drawio` — Sơ đồ ERD bản sạch (đã sửa 16 nhãn `FK NULL / NN`).
 * `docs/reference/Tai_lieu_tong_hop_dat_san_cau_long_v1.7.docx` — Tài liệu tổng hợp phân tích & thiết kế Bước 1–Bước 9.
-* `AGENTS.md`, `PRODUCT_VISION.md`, `docs/00..08` — Bộ quy chuẩn & đặc tả vibe code kiểu Spec-Kit.
+* `README.md` (giới thiệu dự án thuần túy cho GitHub), `AGENTS.md`, `PRODUCT_VISION.md`, `docs/HUMAN_WORKFLOW.md`, `docs/00..08`.
 
 ## 3. Nhật ký các Task đã hoàn thành
 
 | Ngày | Task ID | Tóm tắt kết quả thực tế | Verification |
 | :---: | :---: | :--- | :--- |
-| *(Chưa có)* | — | Bắt đầu từ `INFRA-01` khi user chọn task | — |
+| 2026-12-12 | `docs/mvp-scope-and-standards` | Chốt phân tách Pha 1 (MVP: 23 task) vs. Pha 2 (Mở rộng: 15 task), tách `README.md` sạch & `docs/HUMAN_WORKFLOW.md`, khóa JSON `snake_case`, bổ sung `Makefile`/`SETUP_GUIDE.md`/Bước 12 | Rà soát file & `git status` trên nhánh `docs/mvp-scope-and-standards` |
 
 ---
 
 ## 4. Mẫu ghi chép (Agent sao chép khi hoàn thành task)
 ```markdown
-| YYYY-MM-DD | BE-01 | Hoàn thành auth/session cookie + reset password 1 lần + middleware RBAC | `go vet` PASS, `go test ./internal/auth/...` PASS (12/12) |
+| YYYY-MM-DD | BE-01 | Hoàn thành auth/session cookie lõi + middleware RBAC | `go vet` PASS, `go test ./internal/auth/...` PASS (10/10) |
 ```

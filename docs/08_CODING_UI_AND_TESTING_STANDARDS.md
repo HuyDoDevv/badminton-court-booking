@@ -9,7 +9,7 @@
 * **Tiền tệ & Thời gian:** Dùng `int64` cho VNĐ; thời gian đọc qua hàm `clock.Now()` (tiêm vào Service để dễ viết unit test mốc 15p / 60p / 120p / 30p giờ hỗ trợ `05:00–23:00`).
 
 ## 2. Chuẩn Code & UI Frontend (React + TypeScript + Tailwind CSS)
-* **TypeScript chặt:** Khai báo type khớp 1-1 với DTO Backend trong `src/types/`; hạn chế `any`.
+* **TypeScript chặt & đồng bộ Contract BE ↔ FE:** Khai báo type khớp 1-1 với DTO Backend trong `src/types/`; hạn chế `any`. **100% trường JSON payload dùng `snake_case`** (khớp `docs/05_API_CONTRACT.md`); khi BE thay đổi field JSON bắt buộc cập nhật `docs/05_API_CONTRACT.md` trước khi code FE.
 * **Đồng bộ giao diện quản trị (Visual Reference):**
   * Các trang `Staff` và `Admin` dùng full chiều rộng vùng nội dung (`min-w-0` trên container chính) với padding responsive đồng nhất (`p-4 md:p-6`), tiêu đề trang + thanh action ở trên cùng, card/panel bo góc gọn nhẹ (`rounded-xl border border-slate-200 bg-white`).
   * Bảng dữ liệu rộng trên mobile **bắt buộc bọc trong `overflow-x-auto`** để cuộn ngang bên trong panel, không bao giờ làm tràn ngang cả trang.
@@ -34,9 +34,10 @@
 * **Hotfix (`hotfix/<mo-ta>` từ `main`):** Chỉ dùng cho lỗi khẩn cấp trên bản `main` → Plan → `Approve` → Vá gọn & Verify → User duyệt merge lại cả `main` và `develop`.
 * **Refactor (`refactor/<mo-ta>` từ `develop`):** Chỉ refactor trong phạm vi được yêu cầu, **không đổi behavior/API contract** → Verify toàn bộ test cũ vẫn PASS.
 
-## 5. Quy tắc Verification bắt buộc
-* Không bao giờ báo "đã xong" khi chưa chạy kiểm tra tương ứng:
+## 5. Quy tắc Verification bắt buộc & Lệnh `Makefile`
+* Không bao giờ báo "đã xong" khi chưa chạy kiểm tra tương ứng (hoặc dùng `make verify` sau khi có `Makefile` ở `INFRA-01`):
   * Chạm Backend: `cd backend && go vet ./... && go test ./...`
   * Chạm Frontend: `cd frontend && npm run build`
   * Chạm DB/Concurrency: `cd backend && go test -tags=integration ./tests/...`
+  * Reset DB sạch khi test local: `make db-reset` (chạy `migrate down` → `migrate up` → `cmd/seed`; không mở endpoint `/seed` công khai).
 * Nếu môi trường chưa bật Docker/PostgreSQL nên chưa chạy được integration test, phải ghi rõ **`SKIPPED (chưa bật PostgreSQL)`** trong báo cáo kết quả — tuyệt đối không nói suông là đã test qua.

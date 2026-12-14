@@ -40,10 +40,10 @@ Xây dựng **Hệ thống đặt sân cầu lông trực tuyến** (*Online Bad
    * **Kế hoạch Verification** (lệnh test/build sẽ chạy)
 3. **Chờ user gõ `Approve`** (hoặc chỉnh Plan theo góp ý của user).
 4. **Implement & Verify:** Chỉ sửa đúng các file trong Plan đã duyệt; chạy đầy đủ lệnh Verification trước khi báo xong.
-5. **Báo cáo Kết quả thực tế & Cập nhật `docs/PROGRESS.md`:**
+5. **Báo cáo Kết quả thực tế & Cập nhật `docs/PROGRESS.md` + `docs/RESULT.md`:**
    * Đối chiếu từng mục **Kỳ vọng vs. Kết quả thực tế**.
    * Ghi rõ lệnh test nào **PASS**, phần nào **bị bỏ qua (SKIPPED)** kèm lý do (vd chưa bật Docker).
-   * Đánh dấu `[x]` trong `docs/07_IMPLEMENTATION_CHECKLIST.md` và ghi nhật ký vào `docs/PROGRESS.md`.
+   * Đánh dấu `[x]` trong `docs/07_IMPLEMENTATION_CHECKLIST.md`, ghi nhật ký vào `docs/PROGRESS.md`, và **bắt buộc ghi mục nghiệm thu chi tiết (kết quả đạt được + các bước test thực tế) vào `docs/RESULT.md`** *(file local đã nằm trong `.gitignore`, tuyệt đối không `git add -f`)*.
 
 ---
 
