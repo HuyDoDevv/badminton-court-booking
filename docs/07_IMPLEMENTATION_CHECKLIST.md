@@ -7,9 +7,9 @@
 ## 🟢 PHA 1 — CORE MVP (23 task: 3 `INFRA` + 11 `BE` + 9 `FE`)
 
 ### A. Hạ tầng & Khởi tạo (`INFRA` — 3 task)
-- [ ] **`INFRA-01`** *(M01 | P1 | Phụ thuộc: —)*: Tạo `docker-compose.yml` (`postgres:17-alpine`, `axllent/mailpit`), `.env.example` và **`Makefile`** (`up`, `down`, `migrate-up`, `seed`, `db-reset`, `verify`).
+- [x] **`INFRA-01`** *(M01 | P1 | Phụ thuộc: —)*: Tạo `docker-compose.yml` (`postgres:17-alpine`), `.env.example`, `.env` *(local)* và **`Makefile`** (`db-up`, `db-down`, `db-migrate-up`, `db-seed`, `db-reset`, `be-test`, `fe-build`, `verify`).
 - [ ] **`INFRA-02`** *(M01 | P1 | Phụ thuộc: `INFRA-01`)*: Khởi tạo `backend/` (`go.mod`, `config`, `database` + `TransactionManager`), chạy `000001_init.up.sql` & viết `cmd/seed` idempotent (3 roles, 5 sân, 7 giờ, 18 slots, bảng giá mẫu, 11 settings, 720 `court_slots`, 3 user mẫu).
-- [ ] **`INFRA-03`** *(M01 | P1 | Phụ thuộc: —)*: Khởi tạo `frontend/` (Vite + React + TS + Tailwind + Axios + React Router + proxy `/api → localhost:8080`) & tạo **`SETUP_GUIDE.md`** (hướng dẫn chạy local + tài khoản test mẫu + URL Mailpit).
+- [ ] **`INFRA-03`** *(M01 | P1 | Phụ thuộc: —)*: Khởi tạo `frontend/` (Vite + React + TS + Tailwind + Axios + React Router + proxy `/api → localhost:8080`) & tạo **`SETUP_GUIDE.md`** (hướng dẫn chạy local + tài khoản test mẫu).
 
 ### B. Backend MVP (`BE` — 11 task)
 - [ ] **`BE-01`** *(M01 | P1 | Phụ thuộc: `INFRA-02`)*: Middleware (`AuthSession`, `RequireRole`, `RequestID`, JSON error `snake_case`) + `auth`/`user` lõi: Đăng ký (`Customer`), Đăng nhập (Session Cookie 24h/idle 2h), Đăng xuất, `/me`, Hồ sơ, Đổi mật khẩu.
@@ -40,7 +40,7 @@
 ## 🔵 PHA 2 — MỞ RỘNG & ĐÓNG GÓI BƯỚC 12 (15 task: 7 `BE` + 5 `FE` + 3 `REL`)
 
 ### D. Backend Mở rộng (`BE` — 7 task)
-- [ ] **`BE-01b`** *(M06 | P2 | Phụ thuộc: `BE-01`)*: `mailer` (Mailpit SMTP) + Quên & đặt lại mật khẩu 1 lần 15 phút (`UC04`) + thu hồi phiên cũ.
+- [ ] **`BE-01b`** *(M06 | P2 | Phụ thuộc: `BE-01`)*: Bổ sung `mailpit` vào `docker-compose.yml`/`.env.example` + `mailer` (SMTP) + Quên & đặt lại mật khẩu 1 lần 15 phút (`UC04`) + thu hồi phiên cũ.
 - [ ] **`BE-12a`** *(M06 | P2 | Phụ thuộc: `BE-06`)*: `notification` (`GET /notifications`, `PATCH /notifications/:id/read`) & ghi thông báo sự kiện đặt/xác minh/hủy/hoàn.
 - [ ] **`BE-12b`** *(M06 | P2 | Phụ thuộc: `BE-09, BE-10`)*: `audit` (`/admin/audit-logs`), Admin `users` (khóa TK thu hồi session), `/staff/transactions`, `report` (doanh thu, số đơn, hiệu suất đặt & dùng thực tế, hoàn tiền).
 - [ ] **`BE-13`** *(M07 | P2 | Phụ thuộc: `BE-06, BE-09`)*: `payment` (Reconcile): `POST /staff/bookings/:id/reconcile` — toàn bộ logic `payment_reconciliations` (thiếu tiền chặn trần `BR59`, thừa tiền tự tạo hoàn, chuyển muộn `BR42`, xác minh muộn `BR44`).
