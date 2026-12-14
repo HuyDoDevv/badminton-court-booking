@@ -7,9 +7,9 @@
 ## 1. Trạng thái hiện tại
 * **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Auth lõi (MVP)`
 * **Nhánh mặc định:** `develop` | **Nhánh release cuối:** `main`
-* **Tiến độ Pha 1 (MVP):** `0 / 23` task (`INFRA`: 0/3, `BE`: 0/11, `FE`: 0/9)
+* **Tiến độ Pha 1 (MVP):** `1 / 23` task (`INFRA`: 1/3, `BE`: 0/11, `FE`: 0/9)
 * **Tiến độ Pha 2 (Mở rộng & Bước 12):** `0 / 15` task (`BE`: 0/7, `FE`: 0/5, `REL`: 0/3)
-* **Giai đoạn đồ án:** Đã chốt Bước 1 → Bước 9 & khung Spec-Kit; sẵn sàng bắt đầu `INFRA-01`
+* **Giai đoạn đồ án:** Đang thực hiện **Bước 10 — Milestone `M01`** (đã xong `INFRA-01`, tiếp theo `INFRA-02` hoặc `INFRA-03`)
 
 ## 2. Tài sản nền tảng đã sẵn sàng trong Repo
 * `backend/migrations/000001_init.up.sql` & `000001_init.down.sql` — Schema PostgreSQL 17 hoàn chỉnh (22 bảng, 40 FK, Partial Unique Index, Composite FK, 20 index).
@@ -22,6 +22,7 @@
 | Ngày | Task ID | Tóm tắt kết quả thực tế | Verification |
 | :---: | :---: | :--- | :--- |
 | 2026-12-12 | `docs/mvp-scope-and-standards` | Chốt phân tách Pha 1 (MVP: 23 task) vs. Pha 2 (Mở rộng: 15 task), tách `README.md` sạch & `docs/HUMAN_WORKFLOW.md`, khóa JSON `snake_case`, bổ sung `Makefile`/`SETUP_GUIDE.md`/Bước 12 | Rà soát file & `git status` trên nhánh `docs/mvp-scope-and-standards` |
+| 2026-12-14 | `INFRA-01` | Tạo `docker-compose.yml` (PostgreSQL 18.7), `.env.example` (placeholder), `.env` (local), `Makefile` (`db-up`, `db-down`, `db-migrate-up/down`, `db-seed`, `db-reset`, `be-test`, `fe-build`, `verify`) trên nhánh `feat/INFRA-01-docker-setup` | `docker compose config` PASS, `make db-up` PASS (`healthy`), `make db-migrate-up` PASS (22/22 bảng), `make help`/`make verify` PASS |
 
 ---
 
