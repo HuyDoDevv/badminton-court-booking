@@ -57,6 +57,9 @@ be-check: ## Kiểm tra biên dịch và go vet cho Backend (Go)
 		cd backend && go vet ./... && go build ./...; \
 	fi
 
+fe-dev: ## Khởi chạy Frontend Dev Server (React + Vite, cổng 5173)
+	cd frontend && npm run dev
+
 fe-build: ## Build kiểm tra TypeScript & Vite cho Frontend (React)
 	@if [ ! -f frontend/package.json ]; then \
 		echo "SKIPPED: frontend/package.json chưa tồn tại (sẽ tạo ở INFRA-03)."; \
@@ -64,6 +67,12 @@ fe-build: ## Build kiểm tra TypeScript & Vite cho Frontend (React)
 		cd frontend && npm run build; \
 	fi
 
+dev: ## Khởi chạy đồng thời Backend (8080) và Frontend (5173); Ctrl+C dừng cả hai
+	@trap 'kill 0' INT TERM EXIT; \
+	(cd backend && go run ./cmd/api) & \
+	(cd frontend && npm run dev) & \
+	wait
+
 verify: be-check fe-build ## Chạy kiểm tra nhanh cả Backend và Frontend
 
-.PHONY: help db-up db-down db-logs db-status db-migrate-up db-migrate-down db-seed db-reset be-run be-check fe-build verify
+.PHONY: help db-up db-down db-logs db-status db-migrate-up db-migrate-down db-seed db-reset be-run be-check fe-dev fe-build dev verify
