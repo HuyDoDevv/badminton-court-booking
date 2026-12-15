@@ -1,1 +1,139 @@
 @import "tailwindcss";
+
+@theme {
+  /* ---- Ink ---- */
+  --color-ink: #0f1b17;
+  --color-ink-2: #34413c;
+  --color-ink-3: #66726d;
+  --color-ink-4: #9aa39f;
+
+  /* ---- Paper & lines ---- */
+  --color-paper: #f5f3ec;
+  --color-paper-2: #ece8dd;
+  --color-paper-3: #e2ddcf;
+  --color-line: #e3dfd3;
+  --color-line-2: #d3cdbd;
+
+  /* ---- Court green (primary) ---- */
+  --color-court-900: #072e24;
+  --color-court-800: #0a4335;
+  --color-court-700: #0e5a45;
+  --color-court-600: #137156;
+  --color-court-500: #1f8a68;
+  --color-court-200: #b9dbcb;
+  --color-court-100: #dcede4;
+  --color-court-50: #eef6f1;
+
+  /* ---- Cork (peak hours / subtle accent) ---- */
+  --color-cork-700: #7a5523;
+  --color-cork-500: #b88746;
+  --color-cork-200: #ead7b4;
+  --color-cork-100: #f4ead6;
+
+  /* ---- Navy console (Staff / Admin sidebar) ---- */
+  --color-navy-950: #08121f;
+  --color-navy-900: #0c1a2b;
+  --color-navy-800: #13263c;
+  --color-navy-700: #1d3550;
+  --color-navy-400: #7f93aa;
+  --color-navy-300: #a9b8c9;
+
+  /* ---- Typography ---- */
+  --font-sans: "Be Vietnam Pro", -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-display: "Barlow Condensed", "Be Vietnam Pro", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ---- Shadows ---- */
+  --shadow-float: 0 1px 0 rgba(15, 27, 23, 0.04), 0 12px 32px -12px rgba(15, 27, 23, 0.22);
+  --shadow-pop: 0 24px 64px -16px rgba(8, 18, 31, 0.35);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(19, 113, 86, 0.22);
+  }
+}
+
+/* ---- Signature Court Line utilities ---- */
+.font-display-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.hatch-slate {
+  background: repeating-linear-gradient(135deg, #e4e6e2 0 6px, #eeefec 6px 12px);
+}
+
+.hatch-rose {
+  background: repeating-linear-gradient(135deg, #f8dce2 0 5px, #fceff2 5px 10px);
+}
+
+.hatch-indigo {
+  background: repeating-linear-gradient(135deg, #e3e1f6 0 6px, #eeedfa 6px 12px);
+}
+
+/* Ticket cut perforation */
+.ticket-cut {
+  position: relative;
+  height: 0;
+  border-top: 1.5px dashed var(--color-line-2);
+  margin: 0 18px;
+}
+
+.ticket-cut::before,
+.ticket-cut::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+}
+
+.ticket-cut::before {
+  left: -29px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.ticket-cut::after {
+  right: -29px;
+  clip-path: inset(0 50% 0 0);
+}
+
+/* Eyebrow with hairline */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
