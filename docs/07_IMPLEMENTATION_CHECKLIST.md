@@ -4,7 +4,7 @@
 
 ---
 
-## 🟢 PHA 1 — CORE MVP (34 task/sub-task: 3 `INFRA` ✅ + 16 `BE` + 15 `FE`)
+## 🟢 PHA 1 — HẠ TẦNG, BACKEND MVP & FRONTEND FULL-UI (FE-First)
 
 ### A. Hạ tầng & Khởi tạo (`INFRA` — 3/3 ✅)
 - [x] **`INFRA-01`** *(M01 | P1 | Phụ thuộc: —)*: Tạo `docker-compose.yml` (`postgres:18.7-alpine`), `.env.example`, `.env` *(local)* và **`Makefile`** (`db-up`, `db-down`, `db-migrate-up`, `db-seed`, `db-reset`, `be-run`, `be-check`, `fe-dev`, `fe-build`, `dev`, `verify`).
@@ -29,26 +29,28 @@
 - [ ] **`BE-10`** *(M05 | P1 | Phụ thuộc: `BE-06.2`)*: Sử dụng sân: `check-in` (`UC21`), `complete` (mặc định `check_out_at = end_at` `BR62`, `UC22`), `no-show` (`UC23`), tổng hợp `bookings.status` (`BR46`).
 - [ ] **`BE-11`** *(M05 | P1 | Phụ thuộc: `BE-04.2`)*: Bảo trì sân: `GET/POST/PATCH /staff/maintenances` (khóa `court_slots`, chặn trùng đơn hiệu lực `BR30`).
 
-### C. Frontend MVP (`FE` — 15 sub-task)
-- [ ] **`FE-01.1`** *(M01 | P1 | Phụ thuộc: `INFRA-03`)*: `AuthContext`, `ProtectedRoute`, `ToastProvider` (tối đa 3), `StatusBadge` & trang lỗi `401/403/404/500`.
-- [ ] **`FE-01.2`** *(M01 | P1 | Phụ thuộc: `FE-01.1`)*: 3 Layout chuẩn (`PublicLayout`, `StaffLayout`, `AdminLayout` — full-width `min-w-0`, sidebar responsive).
-- [ ] **`FE-02`** *(M01 | P1 | Phụ thuộc: `FE-01.2, BE-01.3`)*: Màn hình Auth & Hồ sơ lõi: `/login`, `/register`, `/profile` (kèm đổi mật khẩu).
-- [ ] **`FE-03.1`** *(M02 | P1 | Phụ thuộc: `FE-01.2, BE-03`)*: Trang chủ (`/`) & component `CourtGrid` (`5 sân × 18 khung giờ`, chọn ngày `D..D+7`, hiển thị giá & màu trạng thái).
-- [ ] **`FE-03.2`** *(M03 | P1 | Phụ thuộc: `FE-03.1, BE-04.2`)*: Trang `/booking` (chọn nhiều ô, gọi `/bookings/quote`, panel tóm tắt tổng tiền & tạo đơn).
-- [ ] **`FE-04.1`** *(M04 | P1 | Phụ thuộc: `FE-03.2, BE-06.1`)*: `/my-bookings` & `/bookings/:id` phần thanh toán (đếm ngược 15p, QR VietQR tĩnh, form gửi thông tin CK & upload biên lai).
-- [ ] **`FE-04.2`** *(M05 | P1 | Phụ thuộc: `FE-04.1, BE-08`)*: Modal hủy đơn trên `/bookings/:id` (`PENDING_PAYMENT` và `CONFIRMED` ≥ 120p + nhập STK nhận hoàn).
-- [ ] **`FE-05.1`** *(M03 | P1 | Phụ thuộc: `FE-01.2, BE-05`)*: Staff: `/staff/dashboard` & `/staff/bookings` (search/sort/paginate server-side, bảng cuộn ngang mobile).
-- [ ] **`FE-05.2`** *(M03 | P1 | Phụ thuộc: `FE-03.1, FE-05.1`)*: Staff: `/staff/bookings/new` (đặt hộ khách vãng lai/có TK, tái dùng `CourtGrid`).
-- [ ] **`FE-06`** *(M04 | P1 | Phụ thuộc: `FE-05.1, BE-06.2`)*: Staff: `/staff/payments` (`PaymentVerify` — xem ảnh biên lai riêng tư & xác minh đủ tiền).
-- [ ] **`FE-07`** *(M05 | P1 | Phụ thuộc: `FE-05.1, BE-10`)*: Staff: `/staff/check-in` (Check-in / Complete / No-show theo từng chi tiết lượt).
-- [ ] **`FE-08.1`** *(M05 | P1 | Phụ thuộc: `FE-05.1, BE-09`)*: Staff: `/staff/refunds` (đếm ngược 24h, nhập STK thay khách đặt hộ `BR63`, Claim, Confirm).
-- [ ] **`FE-08.2`** *(M05 | P1 | Phụ thuộc: `FE-05.1, BE-11`)*: Staff: `/staff/maintenances` (danh sách & form tạo/hủy lịch bảo trì).
-- [ ] **`FE-10.1`** *(M02 | P1 | Phụ thuộc: `FE-01.2, BE-02.1`)*: Admin: `/admin/courts` & `/admin/operating-hours`.
-- [ ] **`FE-10.2`** *(M02 | P1 | Phụ thuộc: `FE-10.1, BE-02.2`)*: Admin: `/admin/prices` (bảng giá theo sân/thứ/khung giờ).
+### C. Frontend Full-UI — Chạy Mock Service trước (`FE` — 15 sub-task theo PR Size Cap `~200–450` dòng)
+> **Chiến lược FE-First:** Toàn bộ 25 màn hình theo thiết kế `ui-design-v2/` ("Court Line") được chia thành 15 sub-task nhỏ (thuộc 8 nhóm `FE-01` → `FE-08`), chạy qua `src/services/` (Mock + DTO `snake_case`). Khi hoàn tất Backend chỉ cần bật `VITE_USE_MOCK=false` ở `INT-01`.
+
+- [x] **`FE-01`** *(`feat/FE-01-design-system-and-layouts` | Phụ thuộc: `INFRA-03`)*: Theme **Court Line** (Tailwind v4), bộ SVG icon, UI primitives (`Button`, `StatusBadge`, `Modal`, `ToastProvider`, `GlobalTooltip`), `AuthContext` + `ProtectedRoute`, 3 layout (`PublicLayout`, `StaffLayout`, `AdminLayout`), `/design-system`, 4 trang lỗi (`401/403/404/500`).
+- [x] **`FE-02`** *(`feat/FE-02-auth-and-account` | Phụ thuộc: `FE-01` | Nối sau: `BE-01.2, BE-01.3, BE-01b, BE-12a`)*: `authService.ts`, 4 trang Auth split-screen (`/login`, `/register`, `/forgot-password`, `/reset-password`), `/profile` & `/notifications`.
+- [ ] **`FE-03.1`** *(`feat/FE-03.1-home-and-booking-service` | ~320 dòng | Phụ thuộc: `FE-01` | Nối sau: `BE-03`)*: `bookingService.ts` (mock 5 sân, bảng giá, lịch 14 ngày) & **Trang chủ `/`** (Hero, sơ đồ 5 sân SVG live, bảng giá, quy trình 5 bước, chính sách).
+- [ ] **`FE-03.2`** *(`feat/FE-03.2-booking-grid` | ~400 dòng | Phụ thuộc: `FE-03.1` | Nối sau: `BE-03, BE-04.1, BE-04.2`)*: **Lưới đặt sân `/booking`** (slider 14 ngày `< >`, ma trận 5×18 desktop + mobile, chọn nhiều sân/giờ, vé tạm tính ticket-cut, cảnh báo mốc 2h, modal giữ chỗ 15p).
+- [ ] **`FE-04.1`** *(`feat/FE-04.1-my-bookings-and-cancel-modal` | ~260 dòng | Phụ thuộc: `FE-03.1` | Nối sau: `BE-04.2, BE-08`)*: **Lịch sử đơn `/my-bookings`** (lọc tab trạng thái, thẻ đơn) & `CancelBookingModal` dùng chung (hủy đơn `CONFIRMED` ≥ 120p + nhập STK hoàn 100%).
+- [ ] **`FE-04.2`** *(`feat/FE-04.2-booking-detail-payment` | ~420 dòng | Phụ thuộc: `FE-04.1` | Nối sau: `BE-06.1, BE-08`)*: **Chi tiết đơn & Thanh toán `/bookings/:id`** (stepper 4 bước, đếm ngược 15p realtime, VietQR + chép nhanh, gửi mã GD + upload ảnh biên lai, hủy chưa CK `BR39`, trạng thái `PENDING_VERIFICATION` & `CONFIRMED`).
+- [ ] **`FE-05.1`** *(`feat/FE-05.1-staff-dashboard` | ~300 dòng | Phụ thuộc: `FE-01` | Nối sau: `BE-05`)*: `staffService.ts` (mock vận hành) & **Staff Dashboard `/staff/dashboard`** (4 KPI cảnh báo quá 30p/hạn 24h, timeline 5 sân, hàng đợi ưu tiên).
+- [ ] **`FE-05.2`** *(`feat/FE-05.2-staff-bookings-walkin` | ~380 dòng | Phụ thuộc: `FE-05.1` | Nối sau: `BE-05`)*: **Quản lý đơn `/staff/bookings`** (tìm/lọc/phân trang, modal hủy thay khách `BR19-20`) & **Đặt hộ khách vãng lai `/staff/bookings/new`** (`BR24`).
+- [ ] **`FE-06.1`** *(`feat/FE-06.1-staff-payment-verify` | ~320 dòng | Phụ thuộc: `FE-05.1` | Nối sau: `BE-06.2, BE-13`)*: **Xác minh & Đối soát thanh toán `/staff/payments`** (hàng đợi ưu tiên, khung biên lai riêng tư, form gộp 4 kết quả Đủ/Thiếu `BR43,59`/Thừa `BR37`/Muộn `BR42`).
+- [ ] **`FE-06.2`** *(`feat/FE-06.2-staff-checkin` | ~240 dòng | Phụ thuộc: `FE-05.1` | Nối sau: `BE-10`)*: **Bảng nhận sân `/staff/check-in`** (nhóm theo giờ chơi, Check-in, Check-out `BR62`, No-show `BR25`, chặn check-in khi chưa xác minh).
+- [ ] **`FE-07.1`** *(`feat/FE-07.1-staff-refunds` | ~260 dòng | Phụ thuộc: `FE-05.1` | Nối sau: `BE-09`)*: **Hoàn tiền `/staff/refunds`** (đếm ngược hạn 24h, 3 bước: Nhập STK thay khách vãng lai `BR63` → Claim → Nhập mã GD đã hoàn).
+- [ ] **`FE-07.2`** *(`feat/FE-07.2-staff-maintenances` | ~200 dòng | Phụ thuộc: `FE-05.1` | Nối sau: `BE-11`)*: **Bảo trì `/staff/maintenances`** (danh sách lịch bảo trì & form tạo/hủy có cảnh báo chặn trùng đơn `BR30`).
+- [ ] **`FE-08.1`** *(`feat/FE-08.1-admin-courts-prices` | ~360 dòng | Phụ thuộc: `FE-01` | Nối sau: `BE-02.1, BE-02.2`)*: `adminService.ts` (mock) + **Sân & Giờ hoạt động `/admin/courts`** + **Bảng giá `/admin/prices`** (kèm thanh độ phủ 18 khung giờ `BR27`).
+- [ ] **`FE-08.2`** *(`feat/FE-08.2-admin-incidents-users` | ~360 dòng | Phụ thuộc: `FE-08.1` | Nối sau: `BE-12b, BE-14`)*: **Sự cố sân `/admin/incidents`** (xem trước lượt ảnh hưởng kể cả `IN_USE`, hủy 1 phần + hoàn 100% `BR61`) & **Người dùng `/admin/users`** (tạo Staff, khóa/mở tài khoản).
+- [ ] **`FE-08.3`** *(`feat/FE-08.3-admin-reports-audit` | ~380 dòng | Phụ thuộc: `FE-08.1` | Nối sau: `BE-12b`)*: **Báo cáo thống kê `/admin/reports`** (4 KPI tài chính, biểu đồ doanh thu thu/ròng/hoàn 7 ngày, hiệu suất 5 sân) & **Nhật ký thao tác `/admin/audit-logs`** (lọc & modal diff `old_data / new_data`).
 
 ---
 
-## 🔵 PHA 2 — MỞ RỘNG & ĐÓNG GÓI BƯỚC 12 (15 task: 7 `BE` + 5 `FE` + 3 `REL`)
+## 🔵 PHA 2 — BACKEND MỞ RỘNG, NỐI API & ĐÓNG GÓI BƯỚC 12 (11 task: 7 `BE` + 1 `INT` + 3 `REL`)
 
 ### D. Backend Mở rộng (`BE` — 7 task)
 - [ ] **`BE-01b`** *(M06 | P2 | Phụ thuộc: `BE-01.3`)*: Bổ sung `mailpit` vào `docker-compose.yml`/`.env.example` + `mailer` (SMTP) + Quên & đặt lại mật khẩu 1 lần 15 phút (`UC04`) + thu hồi phiên cũ.
@@ -59,12 +61,8 @@
 - [ ] **`BE-15a`** *(M07 | P2 | Phụ thuộc: `BE-07, BE-12a`)*: `scheduler` (P2): Cảnh báo xác minh quá 30p trong khung giờ hỗ trợ `05:00–23:00` (`BR49`) & ưu tiên đến giờ sân (`deduplication_key`).
 - [ ] **`BE-15b`** *(M08 | P2 | Phụ thuộc: `BE-13, BE-14, BE-15a`)*: Bộ Unit/Integration Tests PostgreSQL cho 22 kịch bản `DBT01–DBT22` (Bước 11).
 
-### E. Frontend Mở rộng (`FE` — 5 task)
-- [ ] **`FE-02b`** *(M06 | P2 | Phụ thuộc: `FE-02, BE-01b`)*: Màn hình `/forgot-password` & `/reset-password`.
-- [ ] **`FE-09`** *(M06 | P2 | Phụ thuộc: `FE-01.2, BE-12a`)*: Thông báo trên web (`/notifications` + chuông thông báo trên Header).
-- [ ] **`FE-11`** *(M06 | P2 | Phụ thuộc: `FE-01.2, BE-12b`)*: Admin: `/admin/users`, `/admin/reports` (biểu đồ `Recharts`), `/admin/audit-logs`.
-- [ ] **`FE-12`** *(M07 | P2 | Phụ thuộc: `FE-06, BE-13`)*: Staff: Mở rộng form `PaymentVerify` (`/staff/payments`) thêm lựa chọn đối soát (*Thiếu / Không thấy / Thừa / Chuyển muộn*) gọi `BE-13`.
-- [ ] **`FE-13`** *(M07 | P2 | Phụ thuộc: `FE-10.1, BE-14`)*: Admin: `/admin/incidents` (xem trước lượt bị ảnh hưởng & xác nhận hủy sự cố 1 phần) gọi `BE-14`.
+### E. Nối Frontend với Backend thật (`INT` — 1 task)
+- [ ] **`INT-01`** *(Phụ thuộc: `FE-01..08` & `BE` tương ứng)*: Chuyển `src/services/*` từ Mock sang gọi REST API thật (`VITE_USE_MOCK=false`, `apiClient`), kiểm thử end-to-end luồng đặt sân, thanh toán, xác minh, check-in, hoàn tiền và quản trị.
 
 ### F. Đóng gói, Tài liệu cuối & Kịch bản Demo — Bước 12 (`REL` — 3 task)
 - [ ] **`REL-01`** *(M08 | Bước 12)*: Đóng gói `Dockerfile` cho `backend/` và `frontend/` + cập nhật `docker-compose.yml` chạy full-stack 1 lệnh cho buổi demo.
