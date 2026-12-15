@@ -12,7 +12,7 @@
 - [x] **`INFRA-03`** *(M01 | P1 | Phụ thuộc: —)*: Khởi tạo `frontend/` (Vite + React 19 + TS + Tailwind v4 + Axios + Router + proxy `/api → 8080`) & tạo **`SETUP_GUIDE.md`**.
 
 ### B. Backend MVP (`BE` — 16 sub-task, thứ tự Dependency-First)
-- [ ] **`BE-01.1`** *(M01 | P1 | Phụ thuộc: `INFRA-02`)*: Model (`User`, `Role`, `UserSession`) + Repository + API **Đăng ký** (`POST /auth/register`, gán cứng `CUSTOMER`, băm `bcrypt`).
+- [x] **`BE-01.1`** *(M01 | P1 | Phụ thuộc: `INFRA-02`)*: Model (`User`, `Role`, `UserSession`) + Repository + API **Đăng ký** (`POST /auth/register`, gán cứng `CUSTOMER`, băm `bcrypt`).
 - [ ] **`BE-01.2`** *(M01 | P1 | Phụ thuộc: `BE-01.1`)*: API **Đăng nhập / Đăng xuất** (`POST /auth/login`, `POST /auth/logout`, HttpOnly Cookie `sid` 24h/idle 2h) + **Middleware `AuthSession` & `RequireRole`**.
 - [ ] **`BE-01.3`** *(M01 | P1 | Phụ thuộc: `BE-01.2`)*: API **Hồ sơ & Đổi mật khẩu** (`GET /me`, `PATCH /me`, `POST /me/change-password`).
 - [ ] **`BE-02.1`** *(M02 | P1 | Phụ thuộc: `BE-01.2`)*: Admin **Quản lý sân** (`POST/PATCH /admin/courts`, không xóa cứng) & **Giờ hoạt động** (`GET/PUT /admin/operating-hours`).

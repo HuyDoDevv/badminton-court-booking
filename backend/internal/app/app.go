@@ -67,6 +67,7 @@ func NewApplication(cfg *config.Config) (*Application, error) {
 
 func (a *Application) registerModules(ctx *ModuleContext) {
 	modules := []Module{
+		NewAuthModule(ctx),
 		NewCourtModule(ctx),
 	}
 
