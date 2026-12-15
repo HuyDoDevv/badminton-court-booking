@@ -31,13 +31,16 @@ Xây dựng **Hệ thống đặt sân cầu lông trực tuyến** (*Online Bad
 **KHÔNG BAO GIỜ tự ý viết/sửa code ngay khi user chọn Task mà chưa có Plan được duyệt** (trừ khi user yêu cầu rõ bỏ qua bước Plan cho một chỉnh sửa nhỏ).
 
 1. **Chọn đúng 1 Task nhỏ** (`INFRA-xx`, `BE-xx` hoặc `FE-xx`) nằm trong **Active Milestone** của `PRODUCT_VISION.md`.
-2. **Trình bày bản PLAN (chưa sửa file code nào)** gồm đủ 6 mục:
+2. **Trình bày bản PLAN (chưa sửa file code nào)** gồm đủ 7 mục:
    * **Task ID & Milestone** (`Vision alignment`)
    * **Mục tiêu & Quy tắc nghiệp vụ áp dụng** (trích đúng mã `BRxx` liên quan)
    * **Ngoài phạm vi task này** (liệt kê rõ những gì *không* đụng tới)
    * **Kỳ vọng / Acceptance Criteria** (đo kiểm được)
-   * **Danh sách file dự kiến `[NEW]` / `[MOD]`**
+   * **Danh sách file dự kiến `[NEW]` / `[MOD]` & Ước lượng quy mô** (số file + số dòng code)
    * **Kế hoạch Verification** (lệnh test/build sẽ chạy)
+   * **Quy tắc giới hạn kích thước PR (Size Cap — chống PR phình to khó review):**
+     * Mỗi Plan/PR hướng tới **`~200–450` dòng code mới** (tối đa `~6–8` file logic). Nếu vượt ngưỡng `~500` dòng, **bắt buộc tự động đề xuất chẻ thành Sub-task** (`BE-01.1`, `BE-01.2`, ...) theo lát cắt dọc nhỏ ngay trong Plan trước khi user `Approve`.
+     * **Không bao giờ chẻ PR làm gãy biên dịch:** Mọi PR đều phải `make verify` (`go vet` + `go build` / `npm run build`) **PASS** độc lập. Khi `Service A` cần `Service B`: ưu tiên làm `Service B` trước (**Dependency-First**), hoặc dùng **`Interface` + `No-op Stub`** trong `internal/service/v1/interfaces.go` & `internal/app/` rồi cắm implementation thật ở PR sau; không cắt ngang làm vỡ build.
 3. **Chờ user gõ `Approve`** (hoặc chỉnh Plan theo góp ý của user).
 4. **Implement & Verify:** Chỉ sửa đúng các file trong Plan đã duyệt; chạy đầy đủ lệnh Verification trước khi báo xong.
 5. **Báo cáo Kết quả thực tế & Cập nhật `docs/PROGRESS.md` + `docs/RESULT.md`:**

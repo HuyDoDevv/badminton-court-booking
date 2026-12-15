@@ -15,11 +15,12 @@ Trước khi lên Plan cho bất kỳ task nào, Coding Agent bắt buộc:
 Thiết lập nền tảng chạy local hoàn chỉnh (Docker PostgreSQL 17 + Mailpit + `Makefile` + `SETUP_GUIDE.md` + 22 bảng + Seed) và hoàn thiện luồng Đăng ký / Đăng nhập / Phân quyền / Hồ sơ lõi cho cả Backend và Frontend.
 
 ### In Scope
-* `INFRA-01`: `docker-compose.yml` (`postgres:17-alpine`, `axllent/mailpit`), `.env.example` và `Makefile` (`up`, `down`, `migrate-up`, `seed`, `db-reset`, `verify`).
-* `INFRA-02`: Khung `backend/` (`go.mod`, `config`, `database` + `TransactionManager`), chạy `000001_init.up.sql`, viết `cmd/seed` idempotent (3 roles, 5 sân, 7 giờ, 18 time_slots, giá mẫu, 11 settings, 720 `court_slots`, 3 user mẫu).
-* `INFRA-03`: Khung `frontend/` (Vite + React + TS + Tailwind + Axios + React Router + proxy `/api → localhost:8080`) & tạo `SETUP_GUIDE.md`.
-* `BE-01`: Middleware (`AuthSession`, `RequireRole`, `RequestID`, JSON error) + `auth`/`user` lõi: Đăng ký (`Customer`), Đăng nhập (Session Cookie 24h/idle 2h), Đăng xuất, `/me`, Hồ sơ, Đổi mật khẩu.
-* `FE-01`: `AuthContext`, Axios client, `ProtectedRoute`, 3 Layout (`Public`/`Staff`/`Admin`), Toast dùng chung (tối đa 3), `StatusBadge`, trang lỗi `401/403/404/500`.
+* `INFRA-01` ✅, `INFRA-02` ✅, `INFRA-03` ✅ (đã hoàn thành toàn bộ hạ tầng).
+* `BE-01.1`: Model (`User`, `Role`, `UserSession`) + Repository + API Đăng ký (`POST /auth/register`, `CUSTOMER`, `bcrypt`).
+* `BE-01.2`: API Đăng nhập / Đăng xuất (Session Cookie `sid` 24h/idle 2h) + Middleware `AuthSession` & `RequireRole`.
+* `BE-01.3`: API Hồ sơ & Đổi mật khẩu (`GET /me`, `PATCH /me`, `POST /me/change-password`).
+* `FE-01.1`: `AuthContext`, `ProtectedRoute`, `ToastProvider` (tối đa 3), `StatusBadge`, trang lỗi `401/403/404/500`.
+* `FE-01.2`: 3 Layout chuẩn (`PublicLayout`, `StaffLayout`, `AdminLayout`).
 * `FE-02`: Các trang `/login`, `/register`, `/profile`.
 
 ### Out of Scope (KHÔNG làm trong M01)
@@ -39,11 +40,11 @@ Thiết lập nền tảng chạy local hoàn chỉnh (Docker PostgreSQL 17 + Ma
 ### 🟢 PHA 1 — MVP (Làm trước để có hệ thống đặt sân chạy trọn vòng đời)
 | Thứ tự | Milestone | Các Task thuộc Milestone (tách riêng `INFRA` / `BE` / `FE`) |
 | :---: | :--- | :--- |
-| **1 (Active)** | `M01 — Hạ tầng, DB & Auth lõi` | `INFRA-01`, `INFRA-02`, `INFRA-03`, `BE-01`, `FE-01`, `FE-02` |
-| **2** | `M02 — Sân, Giá, Giờ hoạt động & Tra cứu lịch trống` | `BE-02`, `BE-03`, `FE-03` *(lưới tra cứu)*, `FE-10` |
-| **3** | `M03 — Đặt sân nguyên tử, Đặt hộ & Giữ chỗ 15p` | `BE-04`, `BE-05`, `BE-07`, `FE-03` *(tạo đơn)*, `FE-05` |
-| **4** | `M04 — Thanh toán chuyển khoản & Xác minh đủ tiền` | `BE-06`, `FE-04` *(thanh toán)*, `FE-06` |
-| **5** | `M05 — Hủy đơn, Hoàn tiền cơ bản, Check-in/out & Bảo trì` | `BE-08`, `BE-09`, `BE-10`, `BE-11`, `FE-04` *(hủy)*, `FE-07`, `FE-08` |
+| **1 (Active)** | `M01 — Hạ tầng, DB & Auth lõi` | `INFRA-01..03` ✅, `BE-01.1`, `BE-01.2`, `BE-01.3`, `FE-01.1`, `FE-01.2`, `FE-02` |
+| **2** | `M02 — Sân, Giá, Giờ hoạt động & Tra cứu lịch trống` | `BE-02.1`, `BE-02.2`, `BE-03`, `FE-03.1`, `FE-10.1`, `FE-10.2` |
+| **3** | `M03 — Đặt sân nguyên tử, Đặt hộ & Giữ chỗ 15p` | `BE-04.1`, `BE-04.2`, `BE-05`, `BE-07`, `FE-03.2`, `FE-05.1`, `FE-05.2` |
+| **4** | `M04 — Thanh toán chuyển khoản & Xác minh đủ tiền` | `BE-06.1`, `BE-06.2`, `FE-04.1`, `FE-06` |
+| **5** | `M05 — Hủy đơn, Hoàn tiền cơ bản, Check-in/out & Bảo trì` | `BE-08`, `BE-09`, `BE-10`, `BE-11`, `FE-04.2`, `FE-07`, `FE-08.1`, `FE-08.2` |
 
 ### 🔵 PHA 2 — MỞ RỘNG (Làm sau khi Pha 1 MVP hoàn thiện)
 | Thứ tự | Milestone | Các Task thuộc Milestone |

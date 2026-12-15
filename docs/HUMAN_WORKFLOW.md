@@ -11,7 +11,7 @@ Mỗi khi muốn triển khai một phần việc trong `docs/07_IMPLEMENTATION_
 1. **Chọn đúng 1 Task nhỏ** thuộc **Active Milestone** trong `PRODUCT_VISION.md` (tách riêng `INFRA-xx`, `BE-xx`, hoặc `FE-xx`).
    * *Ví dụ prompt:* `"Lên plan cho task INFRA-01"` hoặc `"Lên plan cho task BE-01"`.
 2. **Đọc & rà soát bản PLAN của AI** (AI chưa được phép sửa code ở bước này):
-   * Kiểm tra mục tiêu, các quy tắc `BRxx` áp dụng, danh sách file `[NEW]`/`[MOD]`, tên nhánh dự kiến tách từ `develop` và lệnh verification.
+   * Kiểm tra mục tiêu, các quy tắc `BRxx` áp dụng, danh sách file `[NEW]`/`[MOD]`, **ước lượng số dòng code** (mục tiêu `~200–450` dòng/PR; nếu vượt `~500` dòng thì yêu cầu AI chẻ Sub-task `.1`, `.2` theo nguyên tắc *Dependency-First* hoặc *Interface + No-op Stub* để mọi PR đều compile sạch), tên nhánh dự kiến tách từ `develop` và lệnh verification.
    * Nếu thấy lệch ý hoặc thừa phạm vi, yêu cầu AI sửa lại Plan ngay.
 3. **Duyệt Plan:** Gõ **`Approve`** (hoặc *"duyệt, triển khai đi"*).
 4. **AI Implement & Verify trên nhánh riêng:**
