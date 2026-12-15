@@ -1,7 +1,11 @@
 # 08. CHUẨN CODE, BẢO MẬT, GIAO DIỆN & QUY TRÌNH VERIFICATION
 
-## 1. Chuẩn Code Backend (Go + Gin + GORM)
-* **Cấu trúc module thống nhất:** Mỗi module dưới `backend/internal/<module>/` chỉ gồm `model.go`, `dto.go`, `repository.go`, `service.go`, `handler.go`, `service_test.go`.
+## 1. Chuẩn Code Backend (Go + Gin + GORM — theo cấu trúc `project-mini-e-commerce`)
+* **Cấu trúc phân lớp rõ ràng dưới `backend/internal/`:**
+  * `app/` (`app.go`, `<domain>_module.go`): wiring `ModuleContext` (`Config`, `DB`, `TxManager`) và đăng ký module.
+  * `config/`, `db/` (`connection.go`, `tx_manager.go`), `middleware/` (`trace_middleware.go`, `recovery_middleware.go`, `auth_middleware.go`).
+  * `models/`, `dto/v1/`, `repository/` (`interfaces.go`, `<domain>_repository.go`), `service/v1/` (`interfaces.go`, `<domain>_service.go`), `handler/v1/`, `routes/` (`routes.go`, `v1/<domain>_routes.go`).
+  * `validation/` (`HandleValidationErrors` trả lỗi chi tiết từng field `snake_case` tiếng Việt) & `utils/` (`response.go` với `AppError`, `ResponseSuccess`, `ResponseError`, `ResponseValidator`; `helper.go`; `pagination.go`).
 * **Handler mỏng:** Chỉ parse path/query/body, validate input cơ bản, lấy `actor` từ context, gọi `Service`, ánh xạ domain error sang HTTP status + JSON error chuẩn.
 * **Error handling:** Định nghĩa sentinel/typed domain errors (`ErrSlotConflict`, `ErrPriceChanged`, `ErrForbidden`, ...); wrap lỗi bằng `fmt.Errorf("...: %w", err)`; không nuốt lỗi (`_ = ...`).
 * **SQL an toàn:** Tuyệt đối dùng tham số binding của GORM (`Where("email = ?", email)`), **không bao giờ** nối chuỗi input vào SQL.

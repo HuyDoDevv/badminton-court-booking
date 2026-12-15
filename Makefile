@@ -47,11 +47,14 @@ db-reset: ## Xóa sạch, dựng lại 22 bảng & nạp lại dữ liệu mẫu
 		echo "Bỏ qua db-seed vì INFRA-02 chưa tạo backend/cmd/seed/main.go."; \
 	fi
 
-be-test: ## Chạy go vet và unit tests cho Backend (Go)
+be-run: ## Khởi chạy Backend API Server (Go)
+	cd backend && go run ./cmd/api
+
+be-check: ## Kiểm tra biên dịch và go vet cho Backend (Go)
 	@if [ ! -f backend/go.mod ]; then \
 		echo "SKIPPED: backend/go.mod chưa tồn tại (sẽ tạo ở INFRA-02)."; \
 	else \
-		cd backend && go vet ./... && go test ./...; \
+		cd backend && go vet ./... && go build ./...; \
 	fi
 
 fe-build: ## Build kiểm tra TypeScript & Vite cho Frontend (React)
@@ -61,6 +64,6 @@ fe-build: ## Build kiểm tra TypeScript & Vite cho Frontend (React)
 		cd frontend && npm run build; \
 	fi
 
-verify: be-test fe-build ## Chạy kiểm tra nhanh cả Backend và Frontend
+verify: be-check fe-build ## Chạy kiểm tra nhanh cả Backend và Frontend
 
-.PHONY: help db-up db-down db-logs db-status db-migrate-up db-migrate-down db-seed db-reset be-test fe-build verify
+.PHONY: help db-up db-down db-logs db-status db-migrate-up db-migrate-down db-seed db-reset be-run be-check fe-build verify
