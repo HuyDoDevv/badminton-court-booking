@@ -1,6 +1,8 @@
 # AGENTS.md — Hướng dẫn cho Coding Agent
 
-Đây là **entry point bắt buộc** cho mọi coding agent làm việc trong repository này. Giữ file này đồng bộ với `PRODUCT_VISION.md`, `docs/PROGRESS.md` và thư mục `docs/`.
+Đây là **entry point bắt buộc** cho mọi coding agent làm việc trong repository này (được tự động kích hoạt kèm `.agents/rules/00-mandatory-workflow.md` ở mọi đoạn chat mới). Giữ file này đồng bộ với `PRODUCT_VISION.md`, `docs/PROGRESS.md` và thư mục `docs/`.
+
+> **CỔNG BẮT BUỘC (Áp dụng cho cả đoạn chat mới):** Trước khi lên Plan hoặc sửa bất kỳ file code nào, Agent **phải đọc đủ danh sách ở Mục 2**, liệt kê mục `Nguồn đã đối chiếu` trong Plan, tuân thủ **PR Size Cap (~200–450 dòng, vượt ~500 dòng bắt buộc chẻ Sub-task `.1`, `.2`)**, chờ user `Approve`, chạy `make verify`, và đóng đủ 3 file (`docs/07_IMPLEMENTATION_CHECKLIST.md`, `docs/PROGRESS.md`, `docs/RESULT.md`).
 
 ---
 

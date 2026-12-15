@@ -7,9 +7,9 @@
 ## 1. Trạng thái hiện tại
 * **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Auth lõi (MVP)`
 * **Nhánh mặc định:** `develop` | **Nhánh release cuối:** `main`
-* **Tiến độ Pha 1 (MVP):** `4 / 34` sub-task (`INFRA`: 3/3 ✅, `BE`: 1/16, `FE`: 0/15)
-* **Tiến độ Pha 2 (Mở rộng & Bước 12):** `0 / 15` task (`BE`: 0/7, `FE`: 0/5, `REL`: 0/3)
-* **Giai đoạn đồ án:** Đang thực hiện **Bước 10 — Milestone `M01`** (đã xong `INFRA-01..03`, `BE-01.1`; tiếp theo `BE-01.2`)
+* **Tiến độ Pha 1 (Hạ tầng, BE MVP & FE Full-UI):** `INFRA`: 3/3 ✅ | `BE`: 1/16 | `FE`: **2/15** (`FE-01`, `FE-02` ✅)
+* **Tiến độ Pha 2 (BE Mở rộng, Nối API & Bước 12):** `BE`: 0/7 | `INT`: 0/1 | `REL`: 0/3
+* **Giai đoạn đồ án:** Đang chạy hướng **FE-First (Mock Service)** theo bộ thiết kế "Court Line" (`ui-design-v2/`); đã xong `FE-01`, `FE-02`; tiếp theo **`FE-03.1`** (`feat/FE-03.1-home-and-booking-service` — `bookingService.ts` + Trang chủ `/`)
 
 ## 2. Tài sản nền tảng đã sẵn sàng trong Repo
 * `backend/migrations/000001_init.up.sql` & `000001_init.down.sql` — Schema PostgreSQL 17 hoàn chỉnh (22 bảng, 40 FK, Partial Unique Index, Composite FK, 20 index).
@@ -26,6 +26,8 @@
 | 2026-12-15 | `INFRA-02` | Khởi tạo `backend/` theo cấu trúc `project-mini-e-commerce` (`cmd/api`, `cmd/seed`, `internal/{app,config,db,middleware,routes,validation,utils}`), GORM + `TransactionManager`, `ResponseError`/`HandleValidationErrors`/`RecoveryMiddleware` chi tiết + `trace_id`, dọn `.gitkeep` & tạm gác viết test sang sau | `make be-check` (`go vet` + `go build ./...`) PASS |
 | 2026-12-15 | `INFRA-03` | Khởi tạo `frontend/` (Vite + React 19 + TypeScript + Tailwind CSS v4 + React Router + Axios + proxy `/api → 8080`), tạo `SETUP_GUIDE.md`, thêm `make fe-dev` trên nhánh `feat/INFRA-03-frontend-bootstrap-setup-guide` | `npm install` PASS (110 pkgs, 0 vulnerabilities), `make verify` (`be-check` + `tsc --noEmit` + `vite build`) PASS |
 | 2026-12-15 | `BE-01.1` | Tạo Models (`Role`, `User`, `UserSession`), Repositories (`RoleRepository`, `UserRepository`, `SessionRepository`), và API `POST /api/v1/auth/register` (gán cứng `CUSTOMER`, băm `bcrypt`, bắt trùng email/SĐT `409`) trên nhánh `feat/BE-01.1-auth-register` | `make be-check` (`go vet ./... && go build ./...`) PASS |
+| 2026-12-15 | `FE-01` | Nạp theme "Court Line" vào Tailwind CSS v4 (`src/index.css`), bộ SVG `Icons`, `Button`, `StatusBadge`, `Modal`, `ToastProvider`, `GlobalTooltip`, `AuthContext`, `ProtectedRoute`, 3 Layout (`PublicLayout`, `StaffLayout`, `AdminLayout`), 4 trang lỗi (`401/403/404/500`) & `/design-system` trên nhánh `feat/FE-01-design-system-and-layouts` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
+| 2026-12-15 | `FE-02` | Tạo `authService.ts` (Mock FE, `snake_case`), 4 trang Auth split-screen (`/login`, `/register`, `/forgot-password`, `/reset-password`), `/profile` (cập nhật hồ sơ + đổi mật khẩu), `/notifications` (đọc từng mục/tất cả, tự ẩn badge khi = 0) & sửa lỗi lồng `BrowserRouter` trên nhánh `feat/FE-02-auth-and-account` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 
 ---
 

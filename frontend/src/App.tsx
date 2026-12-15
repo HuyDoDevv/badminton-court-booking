@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { ToastProvider } from "./components/ui/ToastProvider";
 import { GlobalTooltip } from "./components/ui/Tooltip";
@@ -6,6 +6,12 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { AdminLayout, StaffLayout } from "./layouts/ConsoleLayout";
 import { PublicLayout } from "./layouts/PublicLayout";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
+import { NotificationsPage } from "./pages/account/NotificationsPage";
+import { ProfilePage } from "./pages/account/ProfilePage";
+import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage";
+import { LoginPage } from "./pages/auth/LoginPage";
+import { RegisterPage } from "./pages/auth/RegisterPage";
+import { ResetPasswordPage } from "./pages/auth/ResetPasswordPage";
 import { ErrorPage } from "./pages/errors/ErrorPage";
 import { DesignSystemPage } from "./pages/system/DesignSystemPage";
 
@@ -14,8 +20,7 @@ export function App() {
     <AuthProvider>
       <ToastProvider>
         <GlobalTooltip />
-        <BrowserRouter>
-          <Routes>
+        <Routes>
             {/* Public & Customer Layout */}
             <Route element={<PublicLayout />}>
               <Route
@@ -66,11 +71,7 @@ export function App() {
                 path="/profile"
                 element={
                   <ProtectedRoute>
-                    <PlaceholderPage
-                      title="Hồ sơ & Đổi mật khẩu"
-                      taskId="FE-02"
-                      description="Cập nhật thông tin cá nhân và đổi mật khẩu tài khoản."
-                    />
+                    <ProfilePage />
                   </ProtectedRoute>
                 }
               />
@@ -78,11 +79,7 @@ export function App() {
                 path="/notifications"
                 element={
                   <ProtectedRoute>
-                    <PlaceholderPage
-                      title="Thông báo trực tiếp trên website"
-                      taskId="FE-02"
-                      description="Danh sách thông báo trạng thái giữ chỗ, xác minh, hoàn tiền."
-                    />
+                    <NotificationsPage />
                   </ProtectedRoute>
                 }
               />
@@ -90,46 +87,10 @@ export function App() {
             </Route>
 
             {/* Auth bare pages */}
-            <Route
-              path="/login"
-              element={
-                <PlaceholderPage
-                  title="Đăng nhập"
-                  taskId="FE-02"
-                  description="Màn hình đăng nhập split-screen kèm chuyển nhanh vai trò mock."
-                />
-              }
-            />
-            <Route
-              path="/register"
-              element={
-                <PlaceholderPage
-                  title="Tạo tài khoản khách hàng"
-                  taskId="FE-02"
-                  description="Đăng ký tài khoản mới."
-                />
-              }
-            />
-            <Route
-              path="/forgot-password"
-              element={
-                <PlaceholderPage
-                  title="Quên mật khẩu"
-                  taskId="FE-02"
-                  description="Gửi liên kết đặt lại mật khẩu dùng 1 lần."
-                />
-              }
-            />
-            <Route
-              path="/reset-password"
-              element={
-                <PlaceholderPage
-                  title="Đặt mật khẩu mới"
-                  taskId="FE-02"
-                  description="Tạo mật khẩu mới từ liên kết xác thực."
-                />
-              }
-            />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
 
             {/* Staff Operations Portal (Staff & Admin) */}
             <Route
@@ -292,7 +253,6 @@ export function App() {
             <Route path="/500" element={<ErrorPage code={500} />} />
             <Route path="*" element={<ErrorPage code={404} />} />
           </Routes>
-        </BrowserRouter>
       </ToastProvider>
     </AuthProvider>
   );

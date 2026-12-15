@@ -87,6 +87,7 @@ interface AuthContextValue {
   loginAsRole: (role: UserRole) => void;
   logout: () => void;
   updateProfile: (patch: Partial<Pick<UserProfile, "full_name" | "phone">>) => void;
+  markNotificationRead: (id: number) => void;
   markAllNotificationsRead: () => void;
 }
 
@@ -136,6 +137,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  const markNotificationRead = useCallback((id: number) => {
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, is_read: true } : n))
+    );
+  }, []);
+
   const markAllNotificationsRead = useCallback(() => {
     setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
   }, []);
@@ -154,6 +161,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loginAsRole,
       logout,
       updateProfile,
+      markNotificationRead,
       markAllNotificationsRead,
     }),
     [
@@ -163,6 +171,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loginAsRole,
       logout,
       updateProfile,
+      markNotificationRead,
       markAllNotificationsRead,
     ]
   );
