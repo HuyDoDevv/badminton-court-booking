@@ -7,9 +7,9 @@
 ## 1. Trạng thái hiện tại
 * **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Auth lõi (MVP)`
 * **Nhánh mặc định:** `develop` | **Nhánh release cuối:** `main`
-* **Tiến độ Pha 1 (MVP):** `3 / 23` task (`INFRA`: 3/3 ✅, `BE`: 0/11, `FE`: 0/9)
+* **Tiến độ Pha 1 (MVP):** `3 / 34` sub-task (`INFRA`: 3/3 ✅, `BE`: 0/16, `FE`: 0/15)
 * **Tiến độ Pha 2 (Mở rộng & Bước 12):** `0 / 15` task (`BE`: 0/7, `FE`: 0/5, `REL`: 0/3)
-* **Giai đoạn đồ án:** Đang thực hiện **Bước 10 — Milestone `M01`** (đã xong toàn bộ `INFRA-01..03`; tiếp theo `BE-01` hoặc `FE-01`)
+* **Giai đoạn đồ án:** Đang thực hiện **Bước 10 — Milestone `M01`** (đã xong toàn bộ `INFRA-01..03`; tiếp theo `BE-01.1`)
 
 ## 2. Tài sản nền tảng đã sẵn sàng trong Repo
 * `backend/migrations/000001_init.up.sql` & `000001_init.down.sql` — Schema PostgreSQL 17 hoàn chỉnh (22 bảng, 40 FK, Partial Unique Index, Composite FK, 20 index).
