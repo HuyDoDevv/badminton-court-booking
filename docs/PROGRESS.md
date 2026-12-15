@@ -7,9 +7,9 @@
 ## 1. Trạng thái hiện tại
 * **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Auth lõi (MVP)`
 * **Nhánh mặc định:** `develop` | **Nhánh release cuối:** `main`
-* **Tiến độ Pha 1 (MVP):** `2 / 23` task (`INFRA`: 2/3, `BE`: 0/11, `FE`: 0/9)
+* **Tiến độ Pha 1 (MVP):** `3 / 23` task (`INFRA`: 3/3 ✅, `BE`: 0/11, `FE`: 0/9)
 * **Tiến độ Pha 2 (Mở rộng & Bước 12):** `0 / 15` task (`BE`: 0/7, `FE`: 0/5, `REL`: 0/3)
-* **Giai đoạn đồ án:** Đang thực hiện **Bước 10 — Milestone `M01`** (đã xong `INFRA-01`, `INFRA-02`; tiếp theo `INFRA-03` hoặc `BE-01`)
+* **Giai đoạn đồ án:** Đang thực hiện **Bước 10 — Milestone `M01`** (đã xong toàn bộ `INFRA-01..03`; tiếp theo `BE-01` hoặc `FE-01`)
 
 ## 2. Tài sản nền tảng đã sẵn sàng trong Repo
 * `backend/migrations/000001_init.up.sql` & `000001_init.down.sql` — Schema PostgreSQL 17 hoàn chỉnh (22 bảng, 40 FK, Partial Unique Index, Composite FK, 20 index).
@@ -24,6 +24,7 @@
 | 2026-12-12 | `docs/mvp-scope-and-standards` | Chốt phân tách Pha 1 (MVP: 23 task) vs. Pha 2 (Mở rộng: 15 task), tách `README.md` sạch & `docs/HUMAN_WORKFLOW.md`, khóa JSON `snake_case`, bổ sung `Makefile`/`SETUP_GUIDE.md`/Bước 12 | Rà soát file & `git status` trên nhánh `docs/mvp-scope-and-standards` |
 | 2026-12-14 | `INFRA-01` | Tạo `docker-compose.yml` (PostgreSQL 18.7), `.env.example` (placeholder), `.env` (local), `Makefile` (`db-up`, `db-down`, `db-migrate-up/down`, `db-seed`, `db-reset`, `be-test`, `fe-build`, `verify`) trên nhánh `feat/INFRA-01-docker-setup` | `docker compose config` PASS, `make db-up` PASS (`healthy`), `make db-migrate-up` PASS (22/22 bảng), `make help`/`make verify` PASS |
 | 2026-12-15 | `INFRA-02` | Khởi tạo `backend/` theo cấu trúc `project-mini-e-commerce` (`cmd/api`, `cmd/seed`, `internal/{app,config,db,middleware,routes,validation,utils}`), GORM + `TransactionManager`, `ResponseError`/`HandleValidationErrors`/`RecoveryMiddleware` chi tiết + `trace_id`, dọn `.gitkeep` & tạm gác viết test sang sau | `make be-check` (`go vet` + `go build ./...`) PASS |
+| 2026-12-15 | `INFRA-03` | Khởi tạo `frontend/` (Vite + React 19 + TypeScript + Tailwind CSS v4 + React Router + Axios + proxy `/api → 8080`), tạo `SETUP_GUIDE.md`, thêm `make fe-dev` trên nhánh `feat/INFRA-03-frontend-bootstrap-setup-guide` | `npm install` PASS (110 pkgs, 0 vulnerabilities), `make verify` (`be-check` + `tsc --noEmit` + `vite build`) PASS |
 
 ---
 

@@ -9,7 +9,7 @@
 ### A. Hạ tầng & Khởi tạo (`INFRA` — 3 task)
 - [x] **`INFRA-01`** *(M01 | P1 | Phụ thuộc: —)*: Tạo `docker-compose.yml` (`postgres:17-alpine`), `.env.example`, `.env` *(local)* và **`Makefile`** (`db-up`, `db-down`, `db-migrate-up`, `db-seed`, `db-reset`, `be-test`, `fe-build`, `verify`).
 - [x] **`INFRA-02`** *(M01 | P1 | Phụ thuộc: `INFRA-01`)*: Khởi tạo `backend/` (`go.mod`, `config`, `database` + `TransactionManager`), chạy `000001_init.up.sql` & viết `cmd/seed` idempotent (3 roles, 5 sân, 7 giờ, 18 slots, bảng giá mẫu, 11 settings, 720 `court_slots`, 3 user mẫu).
-- [ ] **`INFRA-03`** *(M01 | P1 | Phụ thuộc: —)*: Khởi tạo `frontend/` (Vite + React + TS + Tailwind + Axios + React Router + proxy `/api → localhost:8080`) & tạo **`SETUP_GUIDE.md`** (hướng dẫn chạy local + tài khoản test mẫu).
+- [x] **`INFRA-03`** *(M01 | P1 | Phụ thuộc: —)*: Khởi tạo `frontend/` (Vite + React + TS + Tailwind + Axios + React Router + proxy `/api → localhost:8080`) & tạo **`SETUP_GUIDE.md`** (hướng dẫn chạy local + tài khoản test mẫu).
 
 ### B. Backend MVP (`BE` — 11 task)
 - [ ] **`BE-01`** *(M01 | P1 | Phụ thuộc: `INFRA-02`)*: Middleware (`AuthSession`, `RequireRole`, `RequestID`, JSON error `snake_case`) + `auth`/`user` lõi: Đăng ký (`Customer`), Đăng nhập (Session Cookie 24h/idle 2h), Đăng xuất, `/me`, Hồ sơ, Đổi mật khẩu.
