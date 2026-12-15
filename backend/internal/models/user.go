@@ -8,7 +8,7 @@ const (
 )
 
 type User struct {
-	ID           int64     `gorm:"column:id;primaryKey"`
+	ID           int64     `gorm:"column:id;primaryKey;autoIncrement"`
 	RoleID       int64     `gorm:"column:role_id;not null"`
 	Role         *Role     `gorm:"foreignKey:RoleID;references:ID"`
 	FullName     string    `gorm:"column:full_name;not null"`

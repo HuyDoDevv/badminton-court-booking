@@ -8,6 +8,7 @@ import (
 	"badminton-court-booking/backend/internal/models"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 type gormUserRepository struct {
@@ -19,7 +20,7 @@ func NewUserRepository(conn *gorm.DB) UserRepository {
 }
 
 func (r *gormUserRepository) Create(ctx context.Context, user *models.User) error {
-	return db.DBFromContext(ctx, r.conn).Create(user).Error
+	return db.DBFromContext(ctx, r.conn).Omit(clause.Associations).Create(user).Error
 }
 
 func (r *gormUserRepository) FindByID(ctx context.Context, id int64) (*models.User, error) {
@@ -59,5 +60,5 @@ func (r *gormUserRepository) FindByPhone(ctx context.Context, phone string) (*mo
 }
 
 func (r *gormUserRepository) Update(ctx context.Context, user *models.User) error {
-	return db.DBFromContext(ctx, r.conn).Save(user).Error
+	return db.DBFromContext(ctx, r.conn).Omit(clause.Associations).Save(user).Error
 }
