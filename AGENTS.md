@@ -82,13 +82,15 @@ Xây dựng **Hệ thống đặt sân cầu lông trực tuyến** (*Online Bad
 
 ## 6. Verification Commands (Chạy tối thiểu theo mảng chạm tới)
 
+> **Ưu tiên hiện tại:** Tập trung xây dựng chức năng trước; kiểm tra bằng `go vet` + `go build` (Backend) và `npm run build` (Frontend). Phần viết bộ unit/integration test thực hiện sau ở giai đoạn kiểm thử (`BE-15b`).
+
 ```bash
 # Backend (Go)
-cd backend && go vet ./... && go test ./...
+make be-check   # cd backend && go vet ./... && go build ./...
 
 # Frontend (React + TypeScript)
-cd frontend && npm run build
+make fe-build   # cd frontend && npm run build
 
-# Integration Test với PostgreSQL (khi task chạm DB/Transaction/Concurrency)
-cd backend && go test -tags=integration ./tests/...
+# Cả 2 mảng
+make verify
 ```
