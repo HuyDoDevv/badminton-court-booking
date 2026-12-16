@@ -8,6 +8,8 @@ import { PublicLayout } from "./layouts/PublicLayout";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { NotificationsPage } from "./pages/account/NotificationsPage";
 import { ProfilePage } from "./pages/account/ProfilePage";
+import { AdminCourtsPage } from "./pages/admin/AdminCourtsPage";
+import { AdminPricesPage } from "./pages/admin/AdminPricesPage";
 import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage";
 import { LoginPage } from "./pages/auth/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage";
@@ -106,26 +108,8 @@ export function App() {
               }
             >
               <Route index element={<Navigate to="/admin/reports" replace />} />
-              <Route
-                path="courts"
-                element={
-                  <PlaceholderPage
-                    title="Quản lý sân & Giờ hoạt động"
-                    taskId="FE-08"
-                    description="CRUD sân S1–S5+ và giờ mở cửa theo thứ."
-                  />
-                }
-              />
-              <Route
-                path="prices"
-                element={
-                  <PlaceholderPage
-                    title="Cấu hình bảng giá (BR27)"
-                    taskId="FE-08"
-                    description="Quy tắc giá thuê và thanh kiểm tra độ phủ 18 khung giờ."
-                  />
-                }
-              />
+              <Route path="courts" element={<AdminCourtsPage />} />
+              <Route path="prices" element={<AdminPricesPage />} />
               <Route
                 path="incidents"
                 element={
