@@ -21,6 +21,7 @@ import { StaffBookingsPage } from "./pages/staff/StaffBookingsPage";
 import { StaffCheckInPage } from "./pages/staff/StaffCheckInPage";
 import { StaffDashboardPage } from "./pages/staff/StaffDashboardPage";
 import { StaffPaymentVerifyPage } from "./pages/staff/StaffPaymentVerifyPage";
+import { StaffRefundsPage } from "./pages/staff/StaffRefundsPage";
 import { StaffWalkinBookingPage } from "./pages/staff/StaffWalkinBookingPage";
 import { DesignSystemPage } from "./pages/system/DesignSystemPage";
 
@@ -90,16 +91,7 @@ export function App() {
               <Route path="bookings/new" element={<StaffWalkinBookingPage />} />
               <Route path="payments" element={<StaffPaymentVerifyPage />} />
               <Route path="check-in" element={<StaffCheckInPage />} />
-              <Route
-                path="refunds"
-                element={
-                  <PlaceholderPage
-                    title="Xử lý hoàn tiền (hạn 24h)"
-                    taskId="FE-07"
-                    description="Quy trình 3 bước: Nhập STK thay khách vãng lai (BR63) → Claim → Nhập mã GD."
-                  />
-                }
-              />
+              <Route path="refunds" element={<StaffRefundsPage />} />
               <Route
                 path="maintenances"
                 element={
