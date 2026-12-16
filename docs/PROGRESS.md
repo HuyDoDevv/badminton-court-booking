@@ -7,9 +7,9 @@
 ## 1. Trạng thái hiện tại
 * **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Auth lõi (MVP)`
 * **Nhánh mặc định:** `develop` | **Nhánh release cuối:** `main`
-* **Tiến độ Pha 1 (Hạ tầng, BE MVP & FE Full-UI):** `INFRA`: 3/3 ✅ | `BE`: 1/16 | `FE`: **12/15** (`FE-01..FE-07.2` ✅ — Hoàn tất 100% Cổng Khách hàng & Cổng Nhân viên)
+* **Tiến độ Pha 1 (Hạ tầng, BE MVP & FE Full-UI):** `INFRA`: 3/3 ✅ | `BE`: 1/16 | `FE`: **13/15** (`FE-01..FE-08.1` ✅)
 * **Tiến độ Pha 2 (BE Mở rộng, Nối API & Bước 12):** `BE`: 0/7 | `INT`: 0/1 | `REL`: 0/3
-* **Giai đoạn đồ án:** Đang chạy hướng **FE-First (Mock Service)** theo bộ thiết kế "Court Line" (`ui-design-v2/`); đã xong toàn bộ Cổng Khách hàng & Cổng Nhân viên (`FE-01..FE-07.2`); còn 3 sub-task cuối Cổng Quản trị Admin — tiếp theo **`FE-08.1`** (`feat/FE-08.1-admin-courts-prices`)
+* **Giai đoạn đồ án:** Đang chạy hướng **FE-First (Mock Service)** theo bộ thiết kế "Court Line" (`ui-design-v2/`); còn 2 sub-task cuối cùng — tiếp theo **`FE-08.2`** (`feat/FE-08.2-admin-incidents-users` — `/admin/incidents` & `/admin/users`)
 
 ## 2. Tài sản nền tảng đã sẵn sàng trong Repo
 * `backend/migrations/000001_init.up.sql` & `000001_init.down.sql` — Schema PostgreSQL 17 hoàn chỉnh (22 bảng, 40 FK, Partial Unique Index, Composite FK, 20 index).
@@ -38,6 +38,7 @@
 | 2026-12-16 | `FE-06.2` | Tạo `StaffCheckInPage.tsx` (`/staff/check-in`: nhóm lượt `booking_details` theo khung giờ, 4 bộ lọc nhanh động, thao tác Check-in / Check-out `BR62` / No-show `BR25,33`, chặn Check-in khi chưa xác minh `BR49`) trên nhánh `feat/FE-06.2-staff-checkin` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 | 2026-12-16 | `FE-07.1` | Tạo `StaffRefundsPage.tsx` (`/staff/refunds`: đếm ngược hạn 24h `BR32`, bộ lọc trạng thái, thanh tiến độ 3 bước, modal nhập STK thay khách vãng lai `BR63`, Claim nguyên tử và modal xác nhận mã GD hoàn tiền `BR47`) trên nhánh `feat/FE-07.1-staff-refunds` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 | 2026-12-16 | `FE-07.2` | Tạo `StaffMaintenancesPage.tsx` (`/staff/maintenances`: danh sách lịch bảo trì + nút hủy mở lại `AVAILABLE`, form tạo lịch mới có validate inline và chặn trùng đơn hiệu lực `BR30`) trên nhánh `feat/FE-07.2-staff-maintenances` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
+| 2026-12-16 | `FE-08.1` | Tạo `adminService.ts` (DTO `snake_case` & mock dùng chung cho Cổng Admin), `AdminCourtsPage.tsx` (`/admin/courts`: quản lý sân S1–S5+, modal thêm sân, bật/tạm ngưng & giờ hoạt động 7 ngày) và `AdminPricesPage.tsx` (`/admin/prices`: quy tắc giá, modal sửa giá `BR58`, thanh kiểm tra độ phủ 18 khung giờ `BR27`) trên nhánh `feat/FE-08.1-admin-courts-prices` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 
 ---
 
