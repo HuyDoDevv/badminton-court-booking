@@ -17,7 +17,9 @@ import { BookingPage } from "./pages/customer/BookingPage";
 import { HomePage } from "./pages/customer/HomePage";
 import { MyBookingsPage } from "./pages/customer/MyBookingsPage";
 import { ErrorPage } from "./pages/errors/ErrorPage";
+import { StaffBookingsPage } from "./pages/staff/StaffBookingsPage";
 import { StaffDashboardPage } from "./pages/staff/StaffDashboardPage";
+import { StaffWalkinBookingPage } from "./pages/staff/StaffWalkinBookingPage";
 import { DesignSystemPage } from "./pages/system/DesignSystemPage";
 
 export function App() {
@@ -82,26 +84,8 @@ export function App() {
             >
               <Route index element={<Navigate to="/staff/dashboard" replace />} />
               <Route path="dashboard" element={<StaffDashboardPage />} />
-              <Route
-                path="bookings"
-                element={
-                  <PlaceholderPage
-                    title="Quản lý đơn đặt sân"
-                    taskId="FE-05"
-                    description="Tìm kiếm, lọc trạng thái/nguồn, phân trang và hủy thay khách."
-                  />
-                }
-              />
-              <Route
-                path="bookings/new"
-                element={
-                  <PlaceholderPage
-                    title="Đặt sân hộ khách vãng lai (BR24)"
-                    taskId="FE-05"
-                    description="Đặt hộ khách chưa có tài khoản hoặc tìm theo SĐT."
-                  />
-                }
-              />
+              <Route path="bookings" element={<StaffBookingsPage />} />
+              <Route path="bookings/new" element={<StaffWalkinBookingPage />} />
               <Route
                 path="payments"
                 element={
