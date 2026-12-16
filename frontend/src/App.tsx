@@ -20,6 +20,7 @@ import { ErrorPage } from "./pages/errors/ErrorPage";
 import { StaffBookingsPage } from "./pages/staff/StaffBookingsPage";
 import { StaffCheckInPage } from "./pages/staff/StaffCheckInPage";
 import { StaffDashboardPage } from "./pages/staff/StaffDashboardPage";
+import { StaffMaintenancesPage } from "./pages/staff/StaffMaintenancesPage";
 import { StaffPaymentVerifyPage } from "./pages/staff/StaffPaymentVerifyPage";
 import { StaffRefundsPage } from "./pages/staff/StaffRefundsPage";
 import { StaffWalkinBookingPage } from "./pages/staff/StaffWalkinBookingPage";
@@ -92,16 +93,7 @@ export function App() {
               <Route path="payments" element={<StaffPaymentVerifyPage />} />
               <Route path="check-in" element={<StaffCheckInPage />} />
               <Route path="refunds" element={<StaffRefundsPage />} />
-              <Route
-                path="maintenances"
-                element={
-                  <PlaceholderPage
-                    title="Lịch bảo trì định kỳ"
-                    taskId="FE-07"
-                    description="Tạo lịch bảo trì theo sân + khung giờ, chặn trùng đơn còn hiệu lực (BR30)."
-                  />
-                }
-              />
+              <Route path="maintenances" element={<StaffMaintenancesPage />} />
             </Route>
 
             {/* Admin Management Portal (Admin only) */}
