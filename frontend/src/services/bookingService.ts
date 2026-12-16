@@ -1,3 +1,5 @@
+import type { BookingStatus } from "../types/domain";
+
 export interface CourtInfo {
   id: number;
   code: string;
@@ -224,3 +226,137 @@ export function getNextFreeSlots(limit = 4, now = new Date()): NextFreeSlot[] {
   }
   return out;
 }
+
+export interface BookingLineItem {
+  court_code: string;
+  start_time: string;
+  end_time: string;
+  unit_price: number;
+}
+
+export interface CustomerBookingRecord {
+  code: string;
+  booking_date: string;
+  weekday_label: string;
+  status: BookingStatus;
+  total_amount: number;
+  created_at_label: string;
+  items: BookingLineItem[];
+  refund_note?: string;
+}
+
+export interface CancelBookingPayload {
+  bank_name: string;
+  account_number: string;
+  account_holder: string;
+  reason?: string;
+}
+
+let customerBookingsStore: CustomerBookingRecord[] = [
+  {
+    code: "LV261215-7KQ2",
+    booking_date: "15/12/2026",
+    weekday_label: "Thứ Ba",
+    status: "PENDING_PAYMENT",
+    total_amount: 200000,
+    created_at_label: "14:19",
+    items: [
+      { court_code: "S2", start_time: "18:00", end_time: "20:00", unit_price: 200000 },
+    ],
+  },
+  {
+    code: "LV261217-3MZD",
+    booking_date: "17/12/2026",
+    weekday_label: "Thứ Năm",
+    status: "CONFIRMED",
+    total_amount: 270000,
+    created_at_label: "13/12 21:04",
+    items: [
+      { court_code: "S1", start_time: "06:00", end_time: "07:00", unit_price: 70000 },
+      { court_code: "S3", start_time: "19:00", end_time: "21:00", unit_price: 200000 },
+    ],
+  },
+  {
+    code: "LV261214-QP8A",
+    booking_date: "14/12/2026",
+    weekday_label: "Thứ Hai",
+    status: "PENDING_VERIFICATION",
+    total_amount: 100000,
+    created_at_label: "14/12 22:51",
+    items: [
+      { court_code: "S5", start_time: "20:00", end_time: "21:00", unit_price: 100000 },
+    ],
+  },
+  {
+    code: "LV261212-W2HN",
+    booking_date: "12/12/2026",
+    weekday_label: "Thứ Bảy",
+    status: "COMPLETED",
+    total_amount: 240000,
+    created_at_label: "10/12 08:30",
+    items: [
+      { court_code: "S3", start_time: "17:00", end_time: "19:00", unit_price: 240000 },
+    ],
+  },
+  {
+    code: "LV261209-B6TT",
+    booking_date: "09/12/2026",
+    weekday_label: "Thứ Tư",
+    status: "CANCELLED",
+    total_amount: 100000,
+    created_at_label: "07/12 19:22",
+    items: [
+      { court_code: "S4", start_time: "20:00", end_time: "21:00", unit_price: 100000 },
+    ],
+    refund_note: "Hoàn 100.000đ · 08/12 10:41",
+  },
+  {
+    code: "LV261206-K1LE",
+    booking_date: "06/12/2026",
+    weekday_label: "Thứ Bảy",
+    status: "NO_SHOW",
+    total_amount: 120000,
+    created_at_label: "05/12 12:02",
+    items: [
+      { court_code: "S2", start_time: "21:00", end_time: "22:00", unit_price: 120000 },
+    ],
+  },
+  {
+    code: "LV261203-ZZ40",
+    booking_date: "03/12/2026",
+    weekday_label: "Thứ Tư",
+    status: "EXPIRED",
+    total_amount: 70000,
+    created_at_label: "03/12 09:10",
+    items: [
+      { court_code: "S1", start_time: "15:00", end_time: "16:00", unit_price: 70000 },
+    ],
+  },
+];
+
+export function getCustomerBookings(): CustomerBookingRecord[] {
+  return customerBookingsStore;
+}
+
+export function getCustomerBookingByCode(
+  code: string
+): CustomerBookingRecord | undefined {
+  return customerBookingsStore.find((b) => b.code === code);
+}
+
+export function cancelCustomerBooking(
+  code: string,
+  payload: CancelBookingPayload
+): CustomerBookingRecord[] {
+  customerBookingsStore = customerBookingsStore.map((b) =>
+    b.code === code
+      ? {
+          ...b,
+          status: "CANCELLED",
+          refund_note: `Đã tạo yêu cầu hoàn ${formatMoney(b.total_amount)} về ${payload.bank_name} · ${payload.account_number} (hạn 24 giờ)`,
+        }
+      : b
+  );
+  return customerBookingsStore;
+}
+
