@@ -12,6 +12,7 @@ import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage";
 import { LoginPage } from "./pages/auth/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage";
 import { ResetPasswordPage } from "./pages/auth/ResetPasswordPage";
+import { BookingDetailPage } from "./pages/customer/BookingDetailPage";
 import { BookingPage } from "./pages/customer/BookingPage";
 import { HomePage } from "./pages/customer/HomePage";
 import { MyBookingsPage } from "./pages/customer/MyBookingsPage";
@@ -32,11 +33,7 @@ export function App() {
                 path="/bookings/:id"
                 element={
                   <ProtectedRoute>
-                    <PlaceholderPage
-                      title="Chi tiết đơn & Thanh toán chuyển khoản"
-                      taskId="FE-04"
-                      description="Đếm ngược giữ chỗ 15p, VietQR, gửi biên lai, xác minh và hủy đơn hoàn 100%."
-                    />
+                    <BookingDetailPage />
                   </ProtectedRoute>
                 }
               />
