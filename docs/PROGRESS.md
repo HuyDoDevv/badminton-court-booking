@@ -7,9 +7,9 @@
 ## 1. Trạng thái hiện tại
 * **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Auth lõi (MVP)`
 * **Nhánh mặc định:** `develop` | **Nhánh release cuối:** `main`
-* **Tiến độ Pha 1 (Hạ tầng, BE MVP & FE Full-UI):** `INFRA`: 3/3 ✅ | `BE`: 1/16 | `FE`: **8/15** (`FE-01..FE-05.2` ✅)
+* **Tiến độ Pha 1 (Hạ tầng, BE MVP & FE Full-UI):** `INFRA`: 3/3 ✅ | `BE`: 1/16 | `FE`: **9/15** (`FE-01..FE-06.1` ✅)
 * **Tiến độ Pha 2 (BE Mở rộng, Nối API & Bước 12):** `BE`: 0/7 | `INT`: 0/1 | `REL`: 0/3
-* **Giai đoạn đồ án:** Đang chạy hướng **FE-First (Mock Service)** theo bộ thiết kế "Court Line" (`ui-design-v2/`); đã xong `FE-01..FE-05.2`; tiếp theo **`FE-06.1`** (`feat/FE-06.1-staff-payment-verify` — Xác minh & Đối soát thanh toán `/staff/payments`)
+* **Giai đoạn đồ án:** Đang chạy hướng **FE-First (Mock Service)** theo bộ thiết kế "Court Line" (`ui-design-v2/`); đã xong `FE-01..FE-06.1`; tiếp theo **`FE-06.2`** (`feat/FE-06.2-staff-checkin` — Bảng nhận sân `/staff/check-in`)
 
 ## 2. Tài sản nền tảng đã sẵn sàng trong Repo
 * `backend/migrations/000001_init.up.sql` & `000001_init.down.sql` — Schema PostgreSQL 17 hoàn chỉnh (22 bảng, 40 FK, Partial Unique Index, Composite FK, 20 index).
@@ -34,6 +34,7 @@
 | 2026-12-16 | `FE-04.2` | Tạo `VietQrCard.tsx` (VietQR SVG + chép nhanh), `BookingSideTicket.tsx` (`.ticket-cut`) và `BookingDetailPage.tsx` (`/bookings/:id`: stepper 4 bước, đếm ngược 15p realtime `BR15`, gửi mã GD + upload ảnh biên lai ≤5MB, hủy chưa CK `BR39`, trạng thái `PENDING_VERIFICATION` `BR49` & `CONFIRMED` + `CancelBookingModal`) trên nhánh `feat/FE-04.2-booking-detail-payment` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 | 2026-12-16 | `FE-05.1` | Tạo `staffService.ts` (DTO `snake_case` & mock store dùng chung cho Cổng Nhân viên) và `StaffDashboardPage.tsx` (`/staff/dashboard`: 4 KPI cảnh báo quá 30p/hạn 24h `BR49/32`, timeline 5 sân `13:00–23:00`, hàng đợi ưu tiên) trên nhánh `feat/FE-05.1-staff-dashboard` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 | 2026-12-16 | `FE-05.2` | Tạo `StaffBookingsPage.tsx` (`/staff/bookings`: lọc tìm kiếm/trạng thái/nguồn đồng bộ URL, bảng `overflow-x-auto`, modal hủy thay khách `BR19/20/34`) và `StaffWalkinBookingPage.tsx` (`/staff/bookings/new`: đặt hộ vãng lai/thành viên `BR24`, lưới chọn sân + vé tạm tính `.ticket-cut`) trên nhánh `feat/FE-05.2-staff-bookings-walkin` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
+| 2026-12-16 | `FE-06.1` | Tạo `StaffPaymentVerifyPage.tsx` (`/staff/payments`: hàng đợi ưu tiên quá 30p/gần giờ sân `BR49`, khung biên lai riêng tư, form gộp 4 kết quả Đủ/Thiếu `BR43,59`/Thừa `BR37`/Muộn `BR42`) trên nhánh `feat/FE-06.1-staff-payment-verify` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 
 ---
 
