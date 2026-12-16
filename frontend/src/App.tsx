@@ -14,6 +14,7 @@ import { RegisterPage } from "./pages/auth/RegisterPage";
 import { ResetPasswordPage } from "./pages/auth/ResetPasswordPage";
 import { BookingPage } from "./pages/customer/BookingPage";
 import { HomePage } from "./pages/customer/HomePage";
+import { MyBookingsPage } from "./pages/customer/MyBookingsPage";
 import { ErrorPage } from "./pages/errors/ErrorPage";
 import { DesignSystemPage } from "./pages/system/DesignSystemPage";
 
@@ -43,11 +44,7 @@ export function App() {
                 path="/my-bookings"
                 element={
                   <ProtectedRoute>
-                    <PlaceholderPage
-                      title="Đơn đặt sân của tôi"
-                      taskId="FE-04"
-                      description="Lịch sử đặt sân lọc theo trạng thái và thao tác thanh toán / hủy đơn."
-                    />
+                    <MyBookingsPage />
                   </ProtectedRoute>
                 }
               />
