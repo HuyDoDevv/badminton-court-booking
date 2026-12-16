@@ -12,6 +12,7 @@ import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage";
 import { LoginPage } from "./pages/auth/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage";
 import { ResetPasswordPage } from "./pages/auth/ResetPasswordPage";
+import { HomePage } from "./pages/customer/HomePage";
 import { ErrorPage } from "./pages/errors/ErrorPage";
 import { DesignSystemPage } from "./pages/system/DesignSystemPage";
 
@@ -23,16 +24,7 @@ export function App() {
         <Routes>
             {/* Public & Customer Layout */}
             <Route element={<PublicLayout />}>
-              <Route
-                path="/"
-                element={
-                  <PlaceholderPage
-                    title="Trang chủ — Sân cầu lông Lông Vũ"
-                    taskId="FE-03"
-                    description="Hero, sơ đồ 5 sân trực tiếp, bảng giá, quy trình 5 bước và chính sách."
-                  />
-                }
-              />
+              <Route path="/" element={<HomePage />} />
               <Route
                 path="/booking"
                 element={
