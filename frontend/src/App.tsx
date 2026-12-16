@@ -5,12 +5,13 @@ import { GlobalTooltip } from "./components/ui/Tooltip";
 import { AuthProvider } from "./contexts/AuthContext";
 import { AdminLayout, StaffLayout } from "./layouts/ConsoleLayout";
 import { PublicLayout } from "./layouts/PublicLayout";
-import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { NotificationsPage } from "./pages/account/NotificationsPage";
 import { ProfilePage } from "./pages/account/ProfilePage";
+import { AdminAuditLogsPage } from "./pages/admin/AdminAuditLogsPage";
 import { AdminCourtsPage } from "./pages/admin/AdminCourtsPage";
 import { AdminIncidentsPage } from "./pages/admin/AdminIncidentsPage";
 import { AdminPricesPage } from "./pages/admin/AdminPricesPage";
+import { AdminReportsPage } from "./pages/admin/AdminReportsPage";
 import { AdminUsersPage } from "./pages/admin/AdminUsersPage";
 import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage";
 import { LoginPage } from "./pages/auth/LoginPage";
@@ -114,26 +115,8 @@ export function App() {
               <Route path="prices" element={<AdminPricesPage />} />
               <Route path="incidents" element={<AdminIncidentsPage />} />
               <Route path="users" element={<AdminUsersPage />} />
-              <Route
-                path="reports"
-                element={
-                  <PlaceholderPage
-                    title="Báo cáo doanh thu & Hiệu suất sân"
-                    taskId="FE-08"
-                    description="Thực thu, hoàn tiền, doanh thu ròng và hiệu suất đặt vs. thực dùng."
-                  />
-                }
-              />
-              <Route
-                path="audit-logs"
-                element={
-                  <PlaceholderPage
-                    title="Nhật ký thao tác nhạy cảm (audit_logs)"
-                    taskId="FE-08"
-                    description="Lọc lịch sử và xem so sánh old_data / new_data."
-                  />
-                }
-              />
+              <Route path="reports" element={<AdminReportsPage />} />
+              <Route path="audit-logs" element={<AdminAuditLogsPage />} />
             </Route>
 
             {/* Dedicated Error Pages (không dính sidebar) */}

@@ -7,9 +7,9 @@
 ## 1. Trạng thái hiện tại
 * **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Auth lõi (MVP)`
 * **Nhánh mặc định:** `develop` | **Nhánh release cuối:** `main`
-* **Tiến độ Pha 1 (Hạ tầng, BE MVP & FE Full-UI):** `INFRA`: 3/3 ✅ | `BE`: 1/16 | `FE`: **14/15** (`FE-01..FE-08.2` ✅)
+* **Tiến độ Pha 1 (Hạ tầng, BE MVP & FE Full-UI):** `INFRA`: 3/3 ✅ | `BE`: 1/16 | `FE`: **15/15 ✅ (Hoàn tất 100% Frontend — 25/25 route thật, 0 placeholder)**
 * **Tiến độ Pha 2 (BE Mở rộng, Nối API & Bước 12):** `BE`: 0/7 | `INT`: 0/1 | `REL`: 0/3
-* **Giai đoạn đồ án:** Đang chạy hướng **FE-First (Mock Service)** theo bộ thiết kế "Court Line" (`ui-design-v2/`); chỉ còn **1 sub-task cuối cùng** — **`FE-08.3`** (`feat/FE-08.3-admin-reports-audit` — `/admin/reports` & `/admin/audit-logs`)
+* **Giai đoạn đồ án:** Đã hoàn tất 100% Frontend theo thiết kế "Court Line" (`FE-01..FE-08.3`); sẵn sàng quay sang triển khai Backend từ **`BE-01.2`** (Đăng nhập/Đăng xuất Session Cookie + Middleware `AuthSession` & `RequireRole`) rồi nối API ở **`INT-01`**
 
 ## 2. Tài sản nền tảng đã sẵn sàng trong Repo
 * `backend/migrations/000001_init.up.sql` & `000001_init.down.sql` — Schema PostgreSQL 17 hoàn chỉnh (22 bảng, 40 FK, Partial Unique Index, Composite FK, 20 index).
@@ -40,6 +40,7 @@
 | 2026-12-16 | `FE-07.2` | Tạo `StaffMaintenancesPage.tsx` (`/staff/maintenances`: danh sách lịch bảo trì + nút hủy mở lại `AVAILABLE`, form tạo lịch mới có validate inline và chặn trùng đơn hiệu lực `BR30`) trên nhánh `feat/FE-07.2-staff-maintenances` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 | 2026-12-16 | `FE-08.1` | Tạo `adminService.ts` (DTO `snake_case` & mock dùng chung cho Cổng Admin), `AdminCourtsPage.tsx` (`/admin/courts`: quản lý sân S1–S5+, modal thêm sân, bật/tạm ngưng & giờ hoạt động 7 ngày) và `AdminPricesPage.tsx` (`/admin/prices`: quy tắc giá, modal sửa giá `BR58`, thanh kiểm tra độ phủ 18 khung giờ `BR27`) trên nhánh `feat/FE-08.1-admin-courts-prices` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 | 2026-12-16 | `FE-08.2` | Tạo `AdminIncidentsPage.tsx` (`/admin/incidents`: chọn sân/khung giờ, xem trước lượt ảnh hưởng kể cả `IN_USE`, hủy 1 phần + hoàn 100% `BR38/45/61`) và `AdminUsersPage.tsx` (`/admin/users`: lọc đồng bộ URL, khóa/mở TK thu hồi session, modal tạo Staff) trên nhánh `feat/FE-08.2-admin-incidents-users` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
+| 2026-12-16 | `FE-08.3` | Tạo `AdminReportsPage.tsx` (`/admin/reports`: 4 KPI tài chính, biểu đồ doanh thu thu/ròng/hoàn 7 ngày có tooltip, hiệu suất 5 sân & xuất CSV thật) và `AdminAuditLogsPage.tsx` (`/admin/audit-logs`: lọc đồng bộ URL & modal diff `old_data / new_data`), gỡ toàn bộ `PlaceholderPage` trên nhánh `feat/FE-08.3-admin-reports-audit` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 
 ---
 
