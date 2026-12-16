@@ -12,6 +12,7 @@ import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage";
 import { LoginPage } from "./pages/auth/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage";
 import { ResetPasswordPage } from "./pages/auth/ResetPasswordPage";
+import { BookingPage } from "./pages/customer/BookingPage";
 import { HomePage } from "./pages/customer/HomePage";
 import { ErrorPage } from "./pages/errors/ErrorPage";
 import { DesignSystemPage } from "./pages/system/DesignSystemPage";
@@ -25,16 +26,7 @@ export function App() {
             {/* Public & Customer Layout */}
             <Route element={<PublicLayout />}>
               <Route path="/" element={<HomePage />} />
-              <Route
-                path="/booking"
-                element={
-                  <PlaceholderPage
-                    title="Lưới đặt sân trực tuyến 5×18 (Slider 14 ngày)"
-                    taskId="FE-03"
-                    description="Ma trận 5 sân × 18 khung giờ, slider 14 ngày mượt, vé tạm tính và modal giữ chỗ 15 phút."
-                  />
-                }
-              />
+              <Route path="/booking" element={<BookingPage />} />
               <Route
                 path="/bookings/:id"
                 element={
