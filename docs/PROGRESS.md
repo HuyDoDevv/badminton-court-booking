@@ -7,9 +7,9 @@
 ## 1. Trạng thái hiện tại
 * **Active Milestone:** `M01 — Hạ tầng, Cơ sở dữ liệu & Auth lõi (MVP)`
 * **Nhánh mặc định:** `develop` | **Nhánh release cuối:** `main`
-* **Tiến độ Pha 1 (Hạ tầng, BE MVP & FE Full-UI):** `INFRA`: 3/3 ✅ | `BE`: 1/16 | `FE`: **5/15** (`FE-01`, `FE-02`, `FE-03.1`, `FE-03.2`, `FE-04.1` ✅)
+* **Tiến độ Pha 1 (Hạ tầng, BE MVP & FE Full-UI):** `INFRA`: 3/3 ✅ | `BE`: 1/16 | `FE`: **6/15** (`FE-01`, `FE-02`, `FE-03.1`, `FE-03.2`, `FE-04.1`, `FE-04.2` ✅ — Hoàn tất 100% Cổng Khách hàng)
 * **Tiến độ Pha 2 (BE Mở rộng, Nối API & Bước 12):** `BE`: 0/7 | `INT`: 0/1 | `REL`: 0/3
-* **Giai đoạn đồ án:** Đang chạy hướng **FE-First (Mock Service)** theo bộ thiết kế "Court Line" (`ui-design-v2/`); đã xong `FE-01`, `FE-02`, `FE-03.1`, `FE-03.2`, `FE-04.1`; tiếp theo **`FE-04.2`** (`feat/FE-04.2-booking-detail-payment` — Chi tiết đơn & Thanh toán `/bookings/:id`)
+* **Giai đoạn đồ án:** Đang chạy hướng **FE-First (Mock Service)** theo bộ thiết kế "Court Line" (`ui-design-v2/`); đã xong toàn bộ Cổng Khách hàng (`FE-01..FE-04.2`); tiếp theo **`FE-05.1`** (`feat/FE-05.1-staff-dashboard` — `staffService.ts` & Staff Dashboard `/staff/dashboard`)
 
 ## 2. Tài sản nền tảng đã sẵn sàng trong Repo
 * `backend/migrations/000001_init.up.sql` & `000001_init.down.sql` — Schema PostgreSQL 17 hoàn chỉnh (22 bảng, 40 FK, Partial Unique Index, Composite FK, 20 index).
@@ -31,6 +31,7 @@
 | 2026-12-16 | `FE-03.1` | Tạo `bookingService.ts` (mock 5 sân S1–S5, bảng giá, sinh lịch 14 ngày & `court_slots` tất định, gợi ý giờ trống), `CourtFloorPlan.tsx` (sơ đồ 5 sân SVG trực tiếp) và `HomePage.tsx` (Hero, 4 chip giờ trống gần nhất, Bảng giá, Quy trình 5 bước, 6 Chính sách) trên nhánh `feat/FE-03.1-home-and-booking-service` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 | 2026-12-16 | `FE-03.2` | Tạo `BookingDaySlider.tsx` (slider 14 ngày `< >`, màu chọn sáng xanh nhạt `#EEF6F1`), `BookingSummaryTicket.tsx` (vé tạm tính `.ticket-cut`, cảnh báo mốc 120p `BR19/60`, mobile sticky bar) và `BookingPage.tsx` (lưới 5×18 desktop + lưới dọc mobile, vạch giờ hiện tại, đổi ngày reset `BR51`, modal giữ chỗ 15p `BR15`) trên nhánh `feat/FE-03.2-booking-grid` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 | 2026-12-16 | `FE-04.1` | Mở rộng `bookingService.ts` (mock 7 đơn + hàm hủy), tạo `CancelBookingModal.tsx` (hủy toàn bộ đơn `CONFIRMED` nhập STK hoàn 100%, hạn 24h `BR19/32/60`) và `MyBookingsPage.tsx` (`/my-bookings`, 4 tab lọc đồng bộ `?status=`) trên nhánh `feat/FE-04.1-my-bookings-and-cancel-modal` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
+| 2026-12-16 | `FE-04.2` | Tạo `VietQrCard.tsx` (VietQR SVG + chép nhanh), `BookingSideTicket.tsx` (`.ticket-cut`) và `BookingDetailPage.tsx` (`/bookings/:id`: stepper 4 bước, đếm ngược 15p realtime `BR15`, gửi mã GD + upload ảnh biên lai ≤5MB, hủy chưa CK `BR39`, trạng thái `PENDING_VERIFICATION` `BR49` & `CONFIRMED` + `CancelBookingModal`) trên nhánh `feat/FE-04.2-booking-detail-payment` | `cd frontend && npm run build` (`tsc --noEmit && vite build`) PASS |
 
 ---
 
