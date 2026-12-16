@@ -17,6 +17,7 @@ import { BookingPage } from "./pages/customer/BookingPage";
 import { HomePage } from "./pages/customer/HomePage";
 import { MyBookingsPage } from "./pages/customer/MyBookingsPage";
 import { ErrorPage } from "./pages/errors/ErrorPage";
+import { StaffDashboardPage } from "./pages/staff/StaffDashboardPage";
 import { DesignSystemPage } from "./pages/system/DesignSystemPage";
 
 export function App() {
@@ -80,16 +81,7 @@ export function App() {
               }
             >
               <Route index element={<Navigate to="/staff/dashboard" replace />} />
-              <Route
-                path="dashboard"
-                element={
-                  <PlaceholderPage
-                    title="Tổng quan ca vận hành"
-                    taskId="FE-05"
-                    description="4 thẻ KPI cảnh báo quá 30p/hạn 24h, timeline 5 sân và hàng đợi ưu tiên."
-                  />
-                }
-              />
+              <Route path="dashboard" element={<StaffDashboardPage />} />
               <Route
                 path="bookings"
                 element={
