@@ -45,7 +45,7 @@
 - [x] **`FE-07.1`** *(`feat/FE-07.1-staff-refunds` | ~260 dòng | Phụ thuộc: `FE-05.1` | Nối sau: `BE-09`)*: **Hoàn tiền `/staff/refunds`** (đếm ngược hạn 24h, 3 bước: Nhập STK thay khách vãng lai `BR63` → Claim → Nhập mã GD đã hoàn).
 - [x] **`FE-07.2`** *(`feat/FE-07.2-staff-maintenances` | ~200 dòng | Phụ thuộc: `FE-05.1` | Nối sau: `BE-11`)*: **Bảo trì `/staff/maintenances`** (danh sách lịch bảo trì & form tạo/hủy có cảnh báo chặn trùng đơn `BR30`).
 - [x] **`FE-08.1`** *(`feat/FE-08.1-admin-courts-prices` | ~360 dòng | Phụ thuộc: `FE-01` | Nối sau: `BE-02.1, BE-02.2`)*: `adminService.ts` (mock) + **Sân & Giờ hoạt động `/admin/courts`** + **Bảng giá `/admin/prices`** (kèm thanh độ phủ 18 khung giờ `BR27`).
-- [ ] **`FE-08.2`** *(`feat/FE-08.2-admin-incidents-users` | ~360 dòng | Phụ thuộc: `FE-08.1` | Nối sau: `BE-12b, BE-14`)*: **Sự cố sân `/admin/incidents`** (xem trước lượt ảnh hưởng kể cả `IN_USE`, hủy 1 phần + hoàn 100% `BR61`) & **Người dùng `/admin/users`** (tạo Staff, khóa/mở tài khoản).
+- [x] **`FE-08.2`** *(`feat/FE-08.2-admin-incidents-users` | ~360 dòng | Phụ thuộc: `FE-08.1` | Nối sau: `BE-12b, BE-14`)*: **Sự cố sân `/admin/incidents`** (xem trước lượt ảnh hưởng kể cả `IN_USE`, hủy 1 phần + hoàn 100% `BR61`) & **Người dùng `/admin/users`** (tạo Staff, khóa/mở tài khoản).
 - [ ] **`FE-08.3`** *(`feat/FE-08.3-admin-reports-audit` | ~380 dòng | Phụ thuộc: `FE-08.1` | Nối sau: `BE-12b`)*: **Báo cáo thống kê `/admin/reports`** (4 KPI tài chính, biểu đồ doanh thu thu/ròng/hoàn 7 ngày, hiệu suất 5 sân) & **Nhật ký thao tác `/admin/audit-logs`** (lọc & modal diff `old_data / new_data`).
 
 ---
