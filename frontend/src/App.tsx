@@ -18,6 +18,7 @@ import { HomePage } from "./pages/customer/HomePage";
 import { MyBookingsPage } from "./pages/customer/MyBookingsPage";
 import { ErrorPage } from "./pages/errors/ErrorPage";
 import { StaffBookingsPage } from "./pages/staff/StaffBookingsPage";
+import { StaffCheckInPage } from "./pages/staff/StaffCheckInPage";
 import { StaffDashboardPage } from "./pages/staff/StaffDashboardPage";
 import { StaffPaymentVerifyPage } from "./pages/staff/StaffPaymentVerifyPage";
 import { StaffWalkinBookingPage } from "./pages/staff/StaffWalkinBookingPage";
@@ -88,16 +89,7 @@ export function App() {
               <Route path="bookings" element={<StaffBookingsPage />} />
               <Route path="bookings/new" element={<StaffWalkinBookingPage />} />
               <Route path="payments" element={<StaffPaymentVerifyPage />} />
-              <Route
-                path="check-in"
-                element={
-                  <PlaceholderPage
-                    title="Nhận sân (Check-in / Check-out / No-show)"
-                    taskId="FE-06"
-                    description="Vận hành từng lượt chơi trong ngày theo BR25, BR62."
-                  />
-                }
-              />
+              <Route path="check-in" element={<StaffCheckInPage />} />
               <Route
                 path="refunds"
                 element={
