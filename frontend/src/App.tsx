@@ -19,6 +19,7 @@ import { MyBookingsPage } from "./pages/customer/MyBookingsPage";
 import { ErrorPage } from "./pages/errors/ErrorPage";
 import { StaffBookingsPage } from "./pages/staff/StaffBookingsPage";
 import { StaffDashboardPage } from "./pages/staff/StaffDashboardPage";
+import { StaffPaymentVerifyPage } from "./pages/staff/StaffPaymentVerifyPage";
 import { StaffWalkinBookingPage } from "./pages/staff/StaffWalkinBookingPage";
 import { DesignSystemPage } from "./pages/system/DesignSystemPage";
 
@@ -86,16 +87,7 @@ export function App() {
               <Route path="dashboard" element={<StaffDashboardPage />} />
               <Route path="bookings" element={<StaffBookingsPage />} />
               <Route path="bookings/new" element={<StaffWalkinBookingPage />} />
-              <Route
-                path="payments"
-                element={
-                  <PlaceholderPage
-                    title="Xác minh & Đối soát thanh toán"
-                    taskId="FE-06"
-                    description="Hàng đợi ưu tiên, xem biên lai riêng tư và form gộp Đủ/Thiếu/Thừa/Muộn."
-                  />
-                }
-              />
+              <Route path="payments" element={<StaffPaymentVerifyPage />} />
               <Route
                 path="check-in"
                 element={
