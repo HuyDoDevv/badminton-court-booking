@@ -9,7 +9,9 @@ import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { NotificationsPage } from "./pages/account/NotificationsPage";
 import { ProfilePage } from "./pages/account/ProfilePage";
 import { AdminCourtsPage } from "./pages/admin/AdminCourtsPage";
+import { AdminIncidentsPage } from "./pages/admin/AdminIncidentsPage";
 import { AdminPricesPage } from "./pages/admin/AdminPricesPage";
+import { AdminUsersPage } from "./pages/admin/AdminUsersPage";
 import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage";
 import { LoginPage } from "./pages/auth/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage";
@@ -110,26 +112,8 @@ export function App() {
               <Route index element={<Navigate to="/admin/reports" replace />} />
               <Route path="courts" element={<AdminCourtsPage />} />
               <Route path="prices" element={<AdminPricesPage />} />
-              <Route
-                path="incidents"
-                element={
-                  <PlaceholderPage
-                    title="Xử lý sự cố & Hủy 1 phần (BR61)"
-                    taskId="FE-08"
-                    description="Xem trước lượt ảnh hưởng kể cả IN_USE và hoàn 100%."
-                  />
-                }
-              />
-              <Route
-                path="users"
-                element={
-                  <PlaceholderPage
-                    title="Quản lý người dùng & Phân quyền"
-                    taskId="FE-08"
-                    description="Danh sách khách/nhân viên, tạo Staff mới và khóa/mở tài khoản."
-                  />
-                }
-              />
+              <Route path="incidents" element={<AdminIncidentsPage />} />
+              <Route path="users" element={<AdminUsersPage />} />
               <Route
                 path="reports"
                 element={
